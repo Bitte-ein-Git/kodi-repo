@@ -17,7 +17,7 @@ def get_stream_source(link):
 			return "2ix2"
 		return "STALKER"
 	elif isinstance(link, str):
-		if "vavoo" in link.lower():
+		if is_vavoo_live_link(link):
 			return "VAVOO"
 		elif "2ix2" in link.lower() or "nydus" in link.lower():
 			return "2ix2"
@@ -242,7 +242,7 @@ def resolve_link(link):
 				log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
 			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
 			return None, None
-	elif not "vavoo" in str(link):
+	elif not is_vavoo_live_link(link):
 		from vavoo.stalker import StalkerPortal
 		try:
 			channel = link
@@ -258,17 +258,15 @@ def resolve_link(link):
 		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
 		return None, None
 	else:
-		_headers = {"user-agent": "MediaHubMX/2", "content-type": "application/json; charset=utf-8", "accept-encoding": "gzip", "mediahubmx-signature": getAuthSignature()}
-		_data = {"language": "de", "region": "AT", "url": link, "clientVersion": "3.1.0"}
-		url = "https://vavoo.to/mediahubmx-resolve.json"
 		try:
-			streamurl = request_json("POST", url, json=_data, headers=_headers, timeout=10, retries=1)[0]["url"]
-			if test_m3u8(streamurl, verify=False):
+			streamurl, hdrs = resolve_vavoo_live(link, timeout=10, retries=1)
+			if streamurl and test_m3u8(streamurl, headers=hdrs, verify=False):
 				log("function resolve_link Status: OK")
 				if getSetting("vavoo_hls_proxy") == "true":
 					from vavoo.live_proxy import get_vavoo_proxy_url
 					return get_vavoo_proxy_url(streamurl, link), None
-				return streamurl, None
+				hdr_str = "&".join(["%s=%s" % (k, quote_plus(str(v))) for k, v in hdrs.items()]) if isinstance(hdrs, dict) and hdrs else None
+				return streamurl, hdr_str
 		except Exception as exc:
 			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
 		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
@@ -478,7 +476,47 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 	end()
 	if not live_player:
 		return
-	_watch_live(live_player, name, m, i, n, retry, max_retries, want_retry, session)
+	_watch_live(live_player, name, m, i, n, retry, max_retries, want_retry, session, url)
+
+
+# inputstream.ffmpegdirect liest Optionen nur aus dem URL-Teil hinter "|"
+# (FFmpegStream::GetFFMpegOptionsFromInput): diese Namen als ffmpeg-Option,
+# User-Agent/Cookie(s) und eine feste Liste Standard-Header als Header. Andere
+# Namen verwirft es, ausser sie beginnen mit "!". ListItem-Properties ausserhalb
+# seiner listitemprops (z.B. stream_opts) reicht Kodi gar nicht erst durch.
+_FFDIRECT_OPTIONS = frozenset((
+	"seekable", "reconnect", "reconnect_at_eof", "reconnect_streamed", "reconnect_delay_max",
+	"icy", "icy_metadata_headers", "icy_metadata_packet", "cenc_decryption_key",
+	"user-agent", "cookie", "cookies"))
+_FFDIRECT_HEADERS = frozenset((
+	"accept", "accept-language", "accept-datetime", "authorization", "cache-control", "connection",
+	"content-md5", "date", "expect", "forwarded", "from", "if-match", "if-modified-since",
+	"if-none-match", "if-range", "if-unmodified-since", "max-forwards", "origin", "pragma", "range",
+	"referer", "te", "upgrade", "via", "warning", "x-requested-with", "dnt", "x-forwarded-for",
+	"x-forwarded-host", "x-forwarded-proto", "front-end-https", "x-http-method-override",
+	"x-att-deviceid", "x-wap-profile", "x-uidh", "x-csrf-token", "x-request-id", "x-correlation-id"))
+# Wirkt nur bei Direkt-Streams; der lokale Proxy faengt Abbrueche selbst ab.
+_FFDIRECT_RECONNECT = "reconnect=1&reconnect_streamed=1&reconnect_delay_max=2"
+
+
+def _ffdirect_url_options(headers, direct):
+	"""Header-String "Name=Wert&..." fuer ffmpegdirect aufbereiten.
+
+	Unbekannte Header-Namen bekommen ein "!", damit ffmpegdirect sie sendet.
+	Die Werte bleiben unveraendert (bereits so kodiert, wie Kodi sie erwartet).
+	"""
+	parts = []
+	for part in (headers or "").split("&"):
+		if not part:
+			continue
+		key, sep, value = part.partition("=")
+		low = key.lower()
+		if key and not key.startswith("!") and low not in _FFDIRECT_OPTIONS and low not in _FFDIRECT_HEADERS:
+			key = "!" + key
+		parts.append(key + sep + value)
+	if direct:
+		parts.append(_FFDIRECT_RECONNECT)
+	return "&".join(parts)
 
 
 def _live_listitem(name, url, headers, i, n, src):
@@ -499,12 +537,9 @@ def _live_listitem(name, url, headers, i, n, src):
 		o.setMimeType('application/x-mpegURL')
 		o.setProperty('inputstream.ffmpegdirect.stream_mode', 'timeshift')
 		o.setProperty('inputstream.ffmpegdirect.manifest_type', 'hls')
-	o.setProperty('inputstream.ffmpegdirect.protocol_whitelist','http,https,tcp,tls,crypto')
-	stream_opts = ':'.join(['http_persistent=1','multiple_requests=1','reconnect=1','reconnect_streamed=1','reconnect_delay_max=2','timeout=30000000'])
-	o.setProperty('inputstream.ffmpegdirect.stream_opts',stream_opts)
-	o.setProperty('inputstream.ffmpegdirect.user_agent', 'libmpv')
-	if headers:
-		url += f"|{headers}"
+	options = _ffdirect_url_options(headers, direct="127.0.0.1" not in url)
+	if options:
+		url += "|" + options
 	o.setPath(url)
 	o.setProperty("IsPlayable", "true")
 	info_tag = ListItemInfoTag(o, 'video')
@@ -537,12 +572,28 @@ def _resolve_cancelable(link, check):
 	return None, url, headers
 
 
-def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, session):
+def _close_proxy_session(url):
+	"""Lokale Proxy-Session der Quelle beenden, damit Kodi den Player sofort schliesst.
+
+	Haengt ffmpeg in einer Proxy-Anfrage, wartet Kodi beim Stoppen auf sie. Der
+	Proxy laeuft in diesem Prozess; ist er nicht geladen, gibt es nichts zu tun.
+	"""
+	proxy = sys.modules.get("vavoo.live_proxy")
+	if proxy is None or "127.0.0.1" not in str(url):
+		return
+	try:
+		proxy.close_session(proxy.session_id_from_url(url))
+	except Exception:
+		log(format_exc())
+
+
+def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, session, url=None):
 	"""Wiedergabe ueberwachen und bei Abriss im Vordergrund die Quelle wechseln.
 
 	Der Wechsel laeuft in diesem Prozess mit einem Fortschrittsdialog.
 	"Abbrechen" dort, Stopp im Player oder ein anderer Sender beenden die
 	Ueberwachung vollstaendig; es laeuft nichts im Hintergrund weiter.
+	url: Pfad der gerade gespielten Quelle (fuer das Beenden ihrer Proxy-Session).
 	"""
 	# Stillstand / kein Bild nach eingestellter Zeit (Standard 0,5s / 12s) -> Abriss, naechste Quelle.
 	# Fehler/Ende ohne je gelaufenes Bild = Fehlstart; Stopp durch den Nutzer nie.
@@ -553,7 +604,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			return default
 	stall_seconds = _secs("live_stall_ms", 500, 400) / 1000.0
 	startup_seconds = _secs("live_startup_seconds", 12)
-	state = {"dlg": None}
+	state = {"dlg": None, "url": url}
 
 	def close_dialog():
 		dlg, state["dlg"] = state["dlg"], None
@@ -590,11 +641,21 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			if result == "cancelled":
 				log("Live-TV %s: Streamwechsel vom Nutzer abgebrochen" % name)
 				close_dialog()
+				_close_proxy_session(state["url"])
 				live_player.stop_and_settle()
 				return
 			if result not in reasons:
-				# "stopped" / "replaced" / "abort" -> Nutzer hat beendet oder gewechselt
+				# "stopped" / "replaced" / "abort" -> Nutzer hat beendet oder gewechselt.
+				# Proxy-Session freigeben, damit Kodi den alten Stream sofort schliesst.
 				log("Live-TV kein Retry noetig: %s" % result)
+				_close_proxy_session(state["url"])
+				return
+			# Ein Nutzer-Stopp kann Kodi beim Schliessen lange blockieren; sein Event
+			# kommt dann erst nach dem Stillstand-Urteil. Vor jedem Wechsel daher
+			# ausstehende Events abholen und bei einem Stopp nichts mehr tun.
+			if live_player.user_stop_pending():
+				log("Live-TV %s: Stopp nach %s erkannt, kein Wechsel" % (name, result))
+				_close_proxy_session(state["url"])
 				return
 			if not (want_retry and attempt < max_retries):
 				log("Live-TV Retry erschoepft/deaktiviert (%s)" % result)
@@ -603,9 +664,24 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 					dialog.notification("VAVOO.TO", "Alle Quellen fehlgeschlagen", xbmcgui.NOTIFICATION_WARNING, 3000)
 				return
 
+			# Ab hier wird die alte Quelle nicht mehr gebraucht: Session sofort beenden.
+			# War das Urteil in Wahrheit ein Nutzer-Stopp, haengt Kodi beim Schliessen,
+			# bis ffmpeg das naechste Live-Segment liest; die 410 auf das naechste
+			# Neuladen der Playlist beendet das frueher.
+			_close_proxy_session(state["url"])
 			attempt += 1
 			failed = "Stream %s/%s (%s) %s." % (i + 1, n, get_stream_source(m[i]), reasons[result])
 			show_dialog("%s\nWechsle zur nächsten Quelle ..." % failed)
+			# Das Oeffnen des Dialogs wartet, bis Kodi einen laufenden Stopp fertig
+			# geschlossen hat; erst danach kommt dessen Event an. Das Stillstand-Urteil
+			# kann waehrend dieser Blockade gefallen sein -> hier erneut pruefen.
+			# Ist der Player ohne eigenes stop() und ohne Ende-/Fehler-Event weg, war
+			# es ebenfalls ein Stopp von aussen.
+			if live_player.user_stop_pending(1.0) or not (
+					live_player.isPlaying() or live_player.ended or live_player.error):
+				log("Live-TV %s: Stopp nach %s erkannt (nach Blockade), kein Wechsel" % (name, result))
+				close_dialog()
+				return
 			settled = live_player.stop_and_settle()
 
 			def check_switch():
@@ -644,6 +720,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			show_dialog("%s\nStarte Stream %s/%s (%s) ..." % (failed, i + 1, n, src))
 			live_player.reset()
 			log("Spiele %s" % play_url.split("|", 1)[0])
+			state["url"] = play_url
 			live_player.play(play_url, o)
 	except Exception:
 		log("Live-TV %s: Streamwechsel fehlgeschlagen\n%s" % (name, format_exc()))

@@ -18,7 +18,7 @@
   </category>
   <category label="VAVOO">
     <setting default="true" id="vavoo" type="bool" label="VAVOO TV verwenden"/>
-    <setting default="true" id="vavoo_hls_proxy" type="bool" label="VAVOO HLS Proxy verwenden (Stabilere Wiedergabe)" visible="eq(-1,true)"/>
+    <setting default="false" id="vavoo_hls_proxy" type="bool" label="VAVOO HLS Proxy verwenden (Stabilere Wiedergabe)" visible="eq(-1,true)"/>
     <setting default="true" id="vavoo_proxy_prefetch" type="bool" label="VAVOO Proxy: Segmente vorausladen (Puffer gegen Aussetzer)" visible="eq(-1,true)"/>
     <setting label="VAVOO Kanalgruppen Auswahl" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
   </category>
@@ -37,6 +37,8 @@
     <setting default="2" id="stalker_pace" label="STALKER Pause zwischen Anfragen (Sek.)" type="number" option="int" visible="eq(-11,true)"/>
   </category>
   <category label="VIDEO">
+    <setting default="false" id="extra_infos" type="bool" label="Extra Infos (Filme &amp; Serien vollständig von TMDb laden, langsamer)"/>
+    <setting default="0" id="vod_resolver" label="VOD Stream-Auflösung" type="enum" values="APK / MediaHub (Fallback: ResolveURL)|Nur APK / MediaHub (ohne ResolveURL)|ResolveURL (Fallback: APK / MediaHub)" />
     <setting default="1" id="stream_select" label="Stream Auswahl" type="enum" values="Hoster|Automatisch" />
     <setting default="true" id="auto_try_next_stream" type="bool" visible="eq(-1,0)" label="Automatisch nächsten ähnlichen Stream versuchen"/>
     <setting default="0" id="stream_quali" label="Max Stream Qualität" type="enum" values="1080p|720p|480p" />

@@ -1,3 +1,86 @@
+2026.12.10
+- Live-TV: Nydus-Quellen (z. B. VOX, VOX UP) funktionieren wieder. Nydus hat die Embed-Seite umgebaut; die Player-URL steht jetzt direkt als drawIFR2(atob(...)) im Quelltext statt im kodierten "zdec"-Block. Beide Varianten werden erkannt.
+
+2026.12.09.8
+- Filme & Serien: Neue Einstellung "Extra Infos" (VIDEO, Standard aus). Aus: Listen kommen direkt aus dem mhub.mx-Katalog ohne Abfrage pro Eintrag, Staffeln aus mhub.mx, Folgen aus dem mhub.mx-Staffelkatalog plus eine TMDb-Abfrage pro Staffel für Inhaltsangaben, Regie und Drehbuch. An: vollständige TMDb-Daten wie bisher (Besetzung, Stimmen, Altersfreigabe, Tagline usw.).
+- Filme & Serien: Die IMDb-ID für Stream- und Untertitelsuche kommt aus dem TMDb-Cache oder, falls dort keine ist, aus mhub.mx.
+- Folgen: Regie umfasst nur noch die Regie selbst, ohne Regieassistenz; doppelte Namen bei Drehbuch entfallen.
+
+2026.12.09.7
+- Live-TV: Nach dem Fortsetzen einer Pause wird nicht mehr sofort zur nächsten Quelle gewechselt. Die Pausendauer zählte bisher als Stillstand; jetzt ruht die Stillstand-Prüfung während der Pause, und nach dem Fortsetzen gibt es 3 s Anlaufzeit.
+- Live-TV: Der VAVOO HLS Proxy ist standardmäßig ausgeschaltet. VAVOO-Streams laufen direkt über inputstream.ffmpegdirect mit Reconnect; der Proxy lässt sich in den Einstellungen wieder einschalten.
+
+2026.12.09.6
+- Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn Kodi beim Schließen des Players mehrere Sekunden blockiert (ffmpeg wartet dann auf das nächste Live-Segment). Das Stillstand-Urteil fiel dann während der Blockade; vor dem Wechsel wird jetzt erneut auf das Stopp-Event geprüft.
+- Live-TV: Fällt die Entscheidung für einen Quellenwechsel, wird die Proxy-Session der alten Quelle sofort beendet und nicht erst nach dem Wechseldialog. Kodi wartet beim Stoppen dadurch nicht mehr bis zum nächsten Live-Segment.
+- Live-TV ohne Proxy: Reconnect-Optionen (reconnect, reconnect_streamed, reconnect_delay_max) werden jetzt über die Stream-URL an inputstream.ffmpegdirect übergeben. Die bisherigen ListItem-Properties stream_opts, user_agent und protocol_whitelist hat Kodi nie an ffmpegdirect weitergereicht; sie sind entfernt.
+- Live-TV ohne Proxy: Header, die ffmpegdirect nicht kennt (z. B. X-User-Agent bei Stalker), werden mit "!" markiert und damit tatsächlich gesendet.
+
+2026.12.09.4
+- Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn der Sender schon länger als die Startzeit (Standard 12 s) lief. Die Exception von getTime() beim Schließen des Players wurde dann als Fehlstart gewertet.
+
+2026.12.09.3
+- Filme & Serien: HLS-Header (Referer/User-Agent) werden jetzt auch für die Playlist an inputstream.adaptive übergeben (manifest_headers). Behebt Abbrüche mit HTTP 404 bei filemoon (z. B. Oppenheimer).
+
+2026.12.09.2
+- Filme & Serien: Streams werden jetzt wie in der APK aufgelöst (geil.to/vod/resolve inkl. client-fetch-Kette ohne Cookies, bis zu 32 Schritte); script.module.resolveurl dient nur noch als Fallback und ist optional.
+- Filme & Serien: Hoster, die der APK-Resolver laut urlPatterns unterstützt, werden innerhalb gleicher Qualität bevorzugt.
+- Neue Einstellung "VOD Stream-Auflösung" (Video): APK/MediaHub mit ResolveURL-Fallback, nur APK/MediaHub oder ResolveURL zuerst.
+- Vom Resolver gemeldete HLS-Streams und Untertitel werden an Kodi übergeben.
+
+2026.12.09.1
+- Filme & Serien: Untertitel über /subtitle/subtitle/video/... (bevorzugt Deutsch/Englisch) integriert und bei Wiedergabe an Kodi übergeben.
+- VOD & Untertitel: Bevorzugt imdb:<id>?ids=tmdb:<id>, sofern IMDb-ID im lokalen TMDB-Cache vorliegt (mit Fallback auf tmdb:<id>).
+- Streamtest (checkstream): Prüft ersten Datenchunk auf #EXTM3U / HTML / leere Antwort und nutzt einen Retry bei HLS-Streams.
+
+2026.12.09
+- Migration auf das neue MediaHubMX-v2-Protokoll (geil.to inkl. Mirror-Failover www.geil.to, geil.app, geil.win sowie www.mhub.mx/tmdb).
+- Live-TV: Gruppen, Kanalliste (mit gruppenweisem 2h-Cache) und Stream-Auflösung inkl. Proxy-Re-Resolve auf /live/catalog/live/channels.json und /live/resolve umgestellt.
+- Filme & Serien: Katalog, Suche und Genre-Filter (TMDB-Genre-IDs) auf www.mhub.mx/tmdb umgestellt; VOD-Quellen und Stream-Auflösung inkl. client-fetch auf /vod/source und /vod/resolve migriert.
+
+2026.11.25.1
+- Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn Kodi zum Schließen des Players länger braucht. Die Stillstand-Prüfung wartet das Stopp-Event jetzt auch dann ab, wenn Kodi währenddessen blockiert.
+- Live-TV-Proxy: Anfragen an hängende Quellen brechen nach 6 s ab statt nach 20 s; Kodi schließt den Player dadurch schneller.
+- Live-TV: Beim Quellenwechsel, Abbrechen oder Senderwechsel trennt der Proxy die Verbindungen der alten Quelle sofort, damit Kodi nicht auf sie wartet.
+
+2026.11.25
+- Live-TV: Der automatische Streamwechsel läuft jetzt im Vordergrund mit Fortschrittsdialog. „Abbrechen“, Stopp im Player oder ein anderer Sender beenden ihn sofort; im Hintergrund läuft nichts mehr weiter.
+- Live-TV: Nach einem Senderwechsel oder dem Start einer anderen Wiedergabe springt das Addon nicht mehr auf den alten Sender zurück.
+- MediaHubMX-Signatur: www.vavoo.tv dient als Ausweichserver für das Desktop-Profil; das alte Antwortfeld „mhub“ wird ebenfalls ausgewertet.
+
+2026.11.22.1
+- Live-TV: Ein Stopp während des Stream-Starts springt nicht mehr zur nächsten Quelle. Quellfehler werden über onPlayBackError bzw. onPlayBackEnded erkannt.
+
+2026.11.22
+- Live-TV: Ein Stopp durch den Nutzer startet nicht mehr die nächste Quelle; vor einem Stillstand-Urteil wird kurz auf das Stopp-Event gewartet.
+
+2026.11.17.3
+- Live-TV: Stillstanderkennung in Millisekunden einstellbar (Standard 500 ms).
+
+2026.11.17.2
+- Live-TV: Neue Einstellungen im Reiter TV für die Streamabbruch-Erkennung: Stream-Stillstand (Standard 1 s) und Stream-Start (Standard 12 s).
+
+2026.11.17.1
+- Live-TV: Beim Überspringen einer Quelle werden Sender, Quelle, Phase und Fehlergrund im Kodi-Log protokolliert.
+
+2026.11.02.5
+- Stalker: Der Vorfilter läuft wieder mit wenigen Threads parallel und zeigt den Zähler; „Prüfe Mac Adressen“ hängt bei zickigen Portalen nicht mehr minutenlang. Die Pause gegen Drosselung bleibt bei den eigentlichen MAC-Prüfungen.
+
+2026.11.02.4
+- Stalker: Beim Weiterschalten zur nächsten MAC zeigen Fortschritt und Portal-Status, woran die vorherige MAC scheiterte (z. B. „Stream nicht abspielbar (HTTP 456)“, „leere Senderliste“, „Account abgelaufen“).
+
+2026.11.02.3
+- Stalker: Neue Einstellung „STALKER Pause zwischen Anfragen“ (Standard 2 s). Die MAC-Prüfungen laufen mit dieser Pause nacheinander; die erste MAC mit funktionierendem Stream beendet den Test weiterhin sofort.
+
+2026.11.02.2
+- Stalker: Der MAC-Test hält die eingestellte Anzahl ein, auch Werte unter 10. Bisher galt bei „Login ok, Stream gesperrt“ intern ein Minimum von 30.
+
+2026.11.02.1
+- Auflösung gibt bei einem leeren Ergebnis nicht mehr auf, sondern nutzt die weiteren Wege; damit laufen auch dood.yt-Links der Form /w/.
+
+2026.11.02
+- Neue Funktion get_mirrors für den xStream Scraper; die VAVOO-Mirrors laufen dort in der Stream-Reihenfolge mit.
+
 2026.10.29.1
 - Live-TV: Unter "Gruppen" gibt es jetzt den Punkt "LITETV - ALLE SENDER" (ohne Untergruppen).
 
@@ -169,4 +252,3 @@
 - Pagination für Katalog, Genre-Auswahl und Suche an nextCursor angepasst.
 - TMDB-IDs aus der neuen API-Antwort werden für Filme und Serien normalisiert.
 - Alten CCAPI-Listen- und Cachepfad entfernt.
-- Live-TV: Beim Überspringen einer Quelle werden Sender, Quelle, Phase und Fehlergrund im Kodi-Log protokolliert.
