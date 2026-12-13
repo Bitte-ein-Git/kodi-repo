@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 import xbmcgui, xbmcaddon, sys, xbmc, os, time, json, xbmcplugin, requests, re, uuid
-import urllib3, base64, random, string, xbmcvfs
+# Viele Namen hier nutzen erst die anderen Module (from vavoo.utils import *).
+import urllib3, base64, random, xbmcvfs
 try:
 	import resolveurl
 except Exception:
 	resolveurl = None
-import tempfile
+import sqlite3, threading
 from datetime import datetime
-from hashlib import md5, sha256, sha1
+from hashlib import md5, sha1
 from dateutil.parser import parse
 from traceback import format_exc
 from zlib import compress, decompress
@@ -35,8 +36,9 @@ if os.path.exists(lib_path) and lib_path not in sys.path:
 	sys.path.insert(0, lib_path)
 addonprofile = translatePath(addonInfo('profile'))
 addonpath = translatePath(addonInfo('path'))
-cachepath = os.path.join(addonprofile, "cache")
-if not exists(cachepath): os.makedirs(cachepath)
+if not os.path.isdir(addonprofile): os.makedirs(addonprofile)
+cachepath = os.path.join(addonprofile, "cache")  # alter Datei-Cache, wird nach cache.db uebernommen
+cachedb = os.path.join(addonprofile, "cache.db")
 home = Window(10000)
 session = requests.Session()
 progress = DialogProgress()
@@ -58,7 +60,6 @@ _backup_headers = {
     "user-agent": "okhttp/4.11.0",
     "accept": "application/json",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1106",
     "accept-encoding": "gzip",
 }
 
@@ -138,49 +139,117 @@ def request_json(method, url, retries=2, timeout=15, **kwargs):
 	response.raise_for_status()
 	return response.json()
 
-def _decode_cache_bytes(raw_data):
-	try:
-		payload = decompress(raw_data)
-	except Exception:
-		payload = raw_data
-	if isinstance(payload, bytes):
-		payload = payload.decode("utf-8", "ignore")
-	return json.loads(payload)
+# Cache-Tuning
+META_CACHE_HOURS = 24            # TMDb-Metadaten (vorher 75600 h = ~8,6 Jahre)
+CACHE_PROP_MAX = 64 * 1024       # groessere Werte nur in der DB, nicht als Fenster-Property
+CACHE_COMPRESS_MIN = 1024        # kleinere Werte lohnen keine Kompression
+CACHE_UNUSED_DAYS = 30           # Eintraege mit Ablaufdatum, die so lange nicht gelesen wurden, fliegen raus
+_ACCESS_UPDATE_INTERVAL = 86400  # last_access hoechstens einmal pro Tag schreiben
 
-def _remove_cache_entry(path, key=None):
-	file_path = os.path.join(cachepath, path)
-	if os.path.isfile(file_path):
-		os.remove(file_path)
-	if key:
-		home.clearProperty(key)
+def _cache_text(raw_data):
+	"""DB-Wert (zlib-BLOB oder Text) -> JSON-Text."""
+	if isinstance(raw_data, (bytes, bytearray, memoryview)):
+		raw_data = bytes(raw_data)
+		try:
+			raw_data = decompress(raw_data)
+		except Exception:
+			pass
+		return raw_data.decode("utf-8", "ignore")
+	return raw_data
+
+def _decode_cache_bytes(raw_data):
+	return json.loads(_cache_text(raw_data))
+
+def _set_cache_property(path, expires, text):
+	"""Fenster-Property nur fuer kleine Werte; der JSON-Text wird nicht neu kodiert."""
+	if len(text) > CACHE_PROP_MAX:
+		home.clearProperty(path)
+		return
+	home.setProperty(path, '{"sigValidUntil": %s, "value": %s}' % ("false" if expires is None else int(expires), text))
+
+_db_local = threading.local()
+
+def _db():
+	"""SQLite-Verbindung pro Thread (ThreadPoolExecutor nutzt den Cache parallel)."""
+	con = getattr(_db_local, "con", None)
+	if con is None:
+		con = sqlite3.connect(cachedb, timeout=15, isolation_level=None)
+		try:
+			con.execute("PRAGMA journal_mode=WAL")
+			con.execute("PRAGMA synchronous=NORMAL")
+		except sqlite3.Error:
+			pass
+		con.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires INTEGER, value BLOB, last_access INTEGER NOT NULL DEFAULT 0)")
+		cols = [r[1] for r in con.execute("PRAGMA table_info(cache)")]
+		if "last_access" not in cols:
+			try:
+				con.execute("ALTER TABLE cache ADD COLUMN last_access INTEGER NOT NULL DEFAULT 0")
+			except sqlite3.OperationalError:
+				pass  # parallel von einem anderen Aufruf angelegt
+		_db_local.con = con
+	return con
+
+def _db_write(key, expires, payload):
+	_db().execute("INSERT OR REPLACE INTO cache (key, expires, value, last_access) VALUES (?, ?, ?, ?)", (key, expires, payload, int(time.time())))
+
+def _encode_cache_text(text):
+	if len(text) >= CACHE_COMPRESS_MIN and addon.getSetting("comp") == "true":
+		return sqlite3.Binary(compress(text.encode(), 1))
+	return text
+
+def _encode_cache_value(value):
+	return _encode_cache_text(json.dumps(value))
+
+def _migrate_file_cache():
+	"""Einmalig: alte JSON-Dateien aus profile/cache in die Datenbank uebernehmen."""
+	if not os.path.isdir(cachepath): return
+	now = int(time.time())
+	for path in os.listdir(cachepath):
+		file_path = os.path.join(cachepath, path)
+		try:
+			with open(file_path, "rb") as cache_file:
+				r = _decode_cache_bytes(cache_file.read())
+			valid = r.get("sigValidUntil", 0)
+			if valid is False or valid > now:
+				_db_write(path, None if valid is False else int(valid), _encode_cache_value(r.get("value")))
+		except Exception:
+			pass
+		try: os.remove(file_path)
+		except Exception: pass
+	try: os.rmdir(cachepath)
+	except Exception: pass
+
+try:
+	_migrate_file_cache()
+except Exception:
+	xbmc.log(format_exc(), xbmc.LOGERROR)
 
 def clear(auto=False):
-	for path in os.listdir(cachepath):
-		key = path.replace(".json", "")
-		if not auto:
-			try:
-				_remove_cache_entry(path, key)
-			except Exception:
-				pass
-			continue
-		try:
-			with open(os.path.join(cachepath, path), "rb") as cache_file:
-				r = _decode_cache_bytes(cache_file.read())
-		except Exception:
-			continue
-		sigValidUntil = r.get('sigValidUntil', 0)
-		if sigValidUntil is not False and sigValidUntil < int(time.time()):
-			try:
-				_remove_cache_entry(path, key)
-			except Exception:
-				pass
-		
+	try:
+		con = _db()
+		if auto:
+			now = int(time.time())
+			# Eintraege aus der Zeit vor last_access gelten ab jetzt als gelesen
+			con.execute("UPDATE cache SET last_access = ? WHERE last_access = 0", (now,))
+			where = "expires IS NOT NULL AND (expires < ? OR last_access < ?)"
+			args = (now, now - CACHE_UNUSED_DAYS * 86400)
+			keys = [k for (k,) in con.execute("SELECT key FROM cache WHERE " + where, args)]
+			con.execute("DELETE FROM cache WHERE " + where, args)
+		else:
+			keys = [k for (k,) in con.execute("SELECT key FROM cache")]
+			con.execute("DELETE FROM cache")
+			try: con.execute("VACUUM")
+			except sqlite3.Error: pass
+		for key in keys:
+			home.clearProperty(key)
+	except Exception:
+		xbmc.log(format_exc(), xbmc.LOGERROR)
+
 try:
 	_last_auto_clear = float(home.getProperty("%s.auto_clear_ts" % addonID) or 0)
 except (TypeError, ValueError):
 	_last_auto_clear = 0
-# Nicht bei jedem Plugin-Aufruf den kompletten Cache-Ordner durchgehen
-# (jede Datei oeffnen/dekomprimieren/parsen) - hoechstens alle 10 Minuten.
+# Aufraeumen abgelaufener/ungenutzter Eintraege hoechstens alle 10 Minuten.
 if time.time() - _last_auto_clear > 600:
 	home.setProperty("%s.auto_clear_ts" % addonID, str(time.time()))
 	clear(auto=True)
@@ -566,13 +635,19 @@ def resolve_vavoo_live(link, timeout=10, retries=1):
 		return res[0].get("url") or "", res[0].get("headers") if isinstance(res[0].get("headers"), dict) else None
 	return "", None
     
+SEARCH_CACHE_KEYS = ("seriesearch", "moviesearch", "personsearch", "globalsearch")
+
+def search_cache_key(vid):
+	"""Cache-Schluessel des Suchverlaufs zu einer Katalog-ID."""
+	return {"person": "personsearch", "global": "globalsearch"}.get(vid) or ("seriesearch" if vid.startswith("serie") else "moviesearch")
+
 def delete_search(params):
 	if params["id"] == "all":
-		for key in ("seriesearch", "moviesearch", "personsearch"):
+		for key in SEARCH_CACHE_KEYS:
 			set_cache(key, {}, False)
 		execute("Container.Refresh")
 	else:
-		key = "personsearch" if params["id"] == "person" else ("seriesearch" if params["id"].startswith("serie") else "moviesearch")
+		key = search_cache_key(params["id"])
 		cacheOk, history = get_cache(key)
 		if not cacheOk or not isinstance(history, dict): history = {}
 		if params.get("single"):
@@ -593,27 +668,17 @@ def selectDialog(list, heading=None, multiselect = False, preselect=False):
 
 def set_cache(key, value, timeout=False):
 	path = convertPluginParams(key)
-	data = json.dumps({"sigValidUntil": False if timeout == False else int(time.time()) + (timeout * 3600), "value": value})
-	home.setProperty(path, data)
-	file_path = os.path.join(cachepath, path)
-	temp_path = None
-	if addon.getSetting("comp") == "true":
-		payload = compress(data.encode())
-		mode = "wb"
-	else:
-		payload = data
-		mode = "w"
+	expires = None if timeout == False else int(time.time()) + int(timeout * 3600)
+	text = json.dumps(value)
+	_set_cache_property(path, expires, text)
 	try:
-		fd, temp_path = tempfile.mkstemp(dir=cachepath)
-		with os.fdopen(fd, mode) as cache_file:
-			cache_file.write(payload)
-		os.replace(temp_path, file_path)
+		_db_write(path, expires, _encode_cache_text(text))
 	except Exception:
-		if temp_path and os.path.exists(temp_path):
-			os.remove(temp_path)
+		log(format_exc())
 
 def get_cache(key):
 	path = convertPluginParams(key)
+	now = int(time.time())
 	keyfile = home.getProperty(path)
 	if keyfile:
 		try:
@@ -622,43 +687,50 @@ def get_cache(key):
 			home.clearProperty(path)
 			return False, None
 		sigValidUntil = r.get('sigValidUntil', 0)
-		if sigValidUntil == False or sigValidUntil > int(time.time()):
+		if sigValidUntil == False or sigValidUntil > now:
 			log(f"{key} from cache")
 			return True, r.get('value')
 		home.clearProperty(path)
-	else:
-		file_path = os.path.join(cachepath, path)
-		if os.path.isfile(file_path):
+	try:
+		con = _db()
+		row = con.execute("SELECT expires, value, last_access FROM cache WHERE key = ?", (path,)).fetchone()
+	except Exception:
+		log(format_exc())
+		return False, None
+	if row:
+		expires, raw, last_access = row
+		if expires is None or expires > now:
 			try:
-				with open(file_path, "rb") as cache_file:
-					r = _decode_cache_bytes(cache_file.read())
+				text = _cache_text(raw)
+				value = json.loads(text)
 			except Exception:
-				os.remove(file_path)
+				del_cache(path)
 				return False, None
-			sigValidUntil = r.get('sigValidUntil', 0)
-			if sigValidUntil == False or sigValidUntil > int(time.time()):
-				value = r.get('value')
-				data = json.dumps({"sigValidUntil": sigValidUntil, "value": value})
-				home.setProperty(path, data)
-				log(f"{key} from cache")
-				return True, value
-			os.remove(file_path)
+			if now - (last_access or 0) > _ACCESS_UPDATE_INTERVAL:
+				try: con.execute("UPDATE cache SET last_access = ? WHERE key = ?", (now, path))
+				except Exception: pass
+			_set_cache_property(path, expires, text)
+			log(f"{key} from cache")
+			return True, value
+		del_cache(path)
 	return False, None
 
 def get_cache_or_setting(setting):
+	# Die Einstellung hat Vorrang: aendert der Nutzer Portal oder MAC von Hand,
+	# gilt sofort der neue Wert. Der Cache dient nur noch als Rueckfall.
+	a = addon.getSetting(setting)
+	if a:
+		cacheOk, cached = get_cache(setting)
+		if not cacheOk or cached != a: set_cache(setting, a)
+		return a
 	cacheOk, a = get_cache(setting)
-	if not cacheOk : 
-		a = addon.getSetting(setting)
-		set_cache(setting, a)
-	return a
+	return a if cacheOk else ""
 	
 def del_cache(key):
 	path = convertPluginParams(key)
 	try:
-		file = os.path.join(cachepath, path)
 		home.clearProperty(path)
-		if os.path.isfile(file):
-			os.remove(file)
+		_db().execute("DELETE FROM cache WHERE key = ?", (path,))
 		log(f"Delete {key}")
 	except Exception:
 		pass
@@ -769,6 +841,18 @@ def filterout(name):
 		if name == "SR FERNSEHEN" or name == "SR" or "SRF" in name: return "SRF"
 	return re.sub(r"(^(DE|AT|CH) ?(:|\||-)| (\|\w|(F|Q|U)?HD\+?|(2|4|8)K|(720|1080|2160)p?|AUSTRIA|GERMANY|DEUTSCHLAND|HEVC|H265|RAW|SD|YOU)|(\(|\[).*?(\)|\])| (DE|\.\D)$)", "", name).strip()
 
+TMDB_API_KEY = "86dd18b04874d9c94afadde7993d94e3"
+
+def _tmdb_translation(translations, field):
+	"""Deutscher Text aus TMDb-'translations', sonst Englisch, sonst None."""
+	english = None
+	for entry in translations or []:
+		text = (entry.get("data") or {}).get(field)
+		if not text: continue
+		if entry.get("name") == "Deutsch" or entry.get("iso_639_1") == "de": return text
+		if english is None and entry.get("name") == "English": english = text
+	return english
+
 def getGenresFromIDs(genresID):
 	tmdb_genres = {12: "Abenteuer", 14: "Fantasy", 16: "Animation", 18: "Drama", 27: "Horror", 28: "Action", 35: "Komödie", 36: "Historie", 37: "Western", 53: "Thriller", 80: "Krimi", 99: "Dokumentarfilm", 878: "Science Fiction", 9648: "Mystery", 10402: "Musik", 10749: "Liebesfilm", 10751: "Familie", 10752: "Kriegsfilm", 10759: "Action & Adventure", 10762: "Kids", 10763: "News", 10764: "Reality", 10765: "Sci-Fi & Fantasy", 10766: "Soap", 10767: "Talk", 10768: "War & Politics", 10770: "TV-Film"}
 	sGenres = []
@@ -783,7 +867,7 @@ def get_meta(param):
 	_meta["writer"],_meta["director"] = [],[]
 	trailer_url = "plugin://plugin.video.youtube/play/?video_id=%s"
 	lang = "de-DE" #Addon().getSetting("tmdb_lang")
-	api_key = "86dd18b04874d9c94afadde7993d94e3"
+	api_key = TMDB_API_KEY
 	append_to_response = "credits,videos,external_ids,content_ratings,keywords,translations"
 	if media_type == "movie": append_to_response = append_to_response.replace("content_ratings", "release_dates")
 	poster = "https://image.tmdb.org/t/p/%s" % "w342" #Addon().getSetting("poster_tmdb")
@@ -798,11 +882,23 @@ def get_meta(param):
 	def setproperties(key, value):
 		if value: _property[key] = value
 
-	cacheOk, meta = get_cache({"id": param["id"]})
-	if not cacheOk:
-		meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-		if "success" in meta and meta["success"] == False: return
-		set_cache({"id": param["id"]}, meta, 75600)
+	def fetch(cache_key, url):
+		"""TMDb-Abfrage mit Cache; {} bei Fehler. Jede URL wird aus der Basis-URL gebaut."""
+		cacheOk, data = get_cache(cache_key)
+		if cacheOk and isinstance(data, dict): return data
+		try: data = request_json("GET", url, params=url_params, timeout=10, retries=1)
+		except Exception:
+			log("TMDb %s fehlgeschlagen:\n%s" % (url, format_exc()))
+			return {}
+		if not isinstance(data, dict) or data.get("success") is False: return {}
+		set_cache(cache_key, data, META_CACHE_HOURS)
+		return data
+
+	def season_meta():
+		return fetch({"id": param["id"], "s": param["s"]}, "%s/season/%s" % (tmdb_url, param["s"]))
+
+	meta = fetch({"id": param["id"]}, tmdb_url)
+	if not meta: return
 	_seasons = [i for i in meta["seasons"] if i["season_number"] != 0] if meta.get("seasons") else []
 	_ids = {"tmdb": tmdb_id}
 	external_ids = meta.get("external_ids")
@@ -819,19 +915,11 @@ def get_meta(param):
 	if belongs_to_collection:
 		setInfo("setid", belongs_to_collection.get("id"))
 		setInfo("set", belongs_to_collection.get("name"))
-	setInfo("duration", meta.get("runtime", 0)*60)
+	setInfo("duration", (meta.get("runtime") or 0)*60)
 	setInfo("originaltitle", meta.get("originalName", meta.get("original_title", meta.get("original_name"))))
 	if meta.get("genres"): setInfo("genre", [i["name"] for i in meta["genres"]])
 	elif meta.get("genre_ids"): setInfo("genre", getGenresFromIDs(meta["genre_ids"]))
-	if meta.get('translations') and len(meta['translations']['translations']) > 0:
-		overviews = meta['translations']['translations']
-		for overview in overviews:
-			if overview['data']['overview']:
-				if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-					setInfo("plot", overview['data']['overview'])
-					break
-				if overview['name'] == "English":
-					setInfo("plot", overview['data']['overview'])
+	setInfo("plot", _tmdb_translation((meta.get("translations") or {}).get("translations"), "overview"))
 	setInfo("premiered", meta.get("release_date", meta.get("first_air_date", meta.get("releaseDate"))))
 	if len(_meta.get("premiered", "0")) == 10: _meta["year"] = int(_meta["premiered"][:4])
 	setInfo("status", meta.get("status"))
@@ -865,25 +953,14 @@ def get_meta(param):
 	if param.get("s"):
 		_meta["mediatype"] = "season"
 		_meta["season"] = param["s"]
-		season = [i for i in _seasons if i["season_number"] == int(param["s"])][0]
+		season = next((i for i in _seasons if i["season_number"] == int(param["s"])), None)
+		if season is None: return
 		_meta["title"] = season["name"]
 		if season.get("overview"): 
 			setInfo("plot", season.get("overview"))
 		else:
-			cacheOk, seasonmeta = get_cache({"id": param["id"], "s":param["s"]})
-			if not cacheOk:
-				tmdb_url+="/season/%s" % param["s"]
-				seasonmeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"]}, seasonmeta, 75600)
-			if seasonmeta.get('translations') and len(seasonmeta['translations']['translations']) > 0:
-				overviews = seasonmeta['translations']['translations']
-				for overview in overviews:
-					if overview['data']['overview']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-							break
-						if overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
+			seasonmeta = season_meta()
+			setInfo("plot", _tmdb_translation((seasonmeta.get("translations") or {}).get("translations"), "overview"))
 		_meta["sortepisode"] = season["episode_count"]
 		setproperties("TotalEpisodes", season["episode_count"])
 		setInfo("aired", season.get("air_date"))
@@ -892,38 +969,19 @@ def get_meta(param):
 	if param.get("s") and param.get("e"):
 		_meta["mediatype"] = "episode"
 		_meta["episode"] = int(param.get("e"))
-		cacheOk, meta = get_cache({"id": param["id"], "s":param["s"]})
-		if not cacheOk:
-			tmdb_url+="/season/%s" % param["s"]
-			meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-			set_cache({"id": param["id"], "s":param["s"]}, meta, 75600)
-		_episodes = meta["episodes"]
-		episode = [i for i in _episodes if i["episode_number"] == int(param["e"])][0]
+		meta = season_meta()
+		_episodes = meta.get("episodes") or []
+		episode = next((i for i in _episodes if i["episode_number"] == int(param["e"])), None)
+		if episode is None: return
 		_meta["title"] = episode["name"] if episode.get("name") else "Staffel:%s Episode:%s" % (param["s"], param["e"])
 		if episode.get("overview") and episode.get("name"):
 			_meta["plot"] = episode.get("overview")
 		else:
-			cacheOk, episodemeta = get_cache({"id": param["id"], "s":param["s"], "e":param["e"]})
-			if not cacheOk:
-				tmdb_url+="/season/%s/episode/%s" % (param["s"], param["e"])
-				episodemeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"], "e": param["e"]}, episodemeta, 75600)
-			if episodemeta.get('translations') and len(episodemeta['translations']['translations']) > 0:
-				overviews = episodemeta['translations']['translations']
-				for overview in overviews:
-					if overview['data']['overview']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-							break
-						if overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-				for overview in overviews:
-					if overview['data']['name']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de":
-							setInfo("title", overview['data']['name'])
-							break
-						if overview['name'] == "English":
-							setInfo("title", overview['data']['name'])				
+			key = {"id": param["id"], "s": param["s"], "e": param["e"]}
+			episodemeta = fetch(key, "%s/season/%s/episode/%s" % (tmdb_url, param["s"], param["e"]))
+			translations = (episodemeta.get("translations") or {}).get("translations")
+			setInfo("plot", _tmdb_translation(translations, "overview"))
+			setInfo("title", _tmdb_translation(translations, "name"))
 		_meta["aired"] = episode.get("air_date")
 		setInfo("rating", episode.get("vote_average"))
 		setInfo("votes", episode.get("vote_count"))
@@ -976,7 +1034,7 @@ def log(msg, header=""):
 
 def showFailedNotification(msg="Keine Streams gefunden"):
 	log(msg)
-	execute("Notification(VAVOO.TO,%s,5000,%s)" % (msg,addonInfo("icon")))
+	dialog.notification("VAVOO.TO", msg, addonInfo("icon"), 5000)
 	sys.exit()
 	
 def addDir(name, params, iconimage="DefaultFolder.png", isFolder=True, context=None):
@@ -999,7 +1057,7 @@ def addDir2(name_, icon_, action, context=None, isFolder=True, **params):
 	if context is None:
 		context = []
 	params["action"] = action
-	iconimage = getIcon(icon_) if getIcon(icon_) else icon_
+	iconimage = getIcon(icon_)
 	addDir(name_, params, iconimage, isFolder, context)
 
 def createListItem(params):
@@ -1044,6 +1102,15 @@ def set_content(cont):
 	
 def set_resolved(item):
 	xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, item)
+
+def resolve_failed():
+	"""Kodi mitteilen, dass nichts abgespielt wird (Abbruch oder kein Stream), statt es warten zu lassen."""
+	try:
+		handle = int(sys.argv[1])
+	except (IndexError, ValueError):
+		return
+	if handle > 0:
+		xbmcplugin.setResolvedUrl(handle, False, ListItem())
 
 def sort_method():
 	xbmcplugin.addSortMethod(int(sys.argv[1]), xbmcplugin.SORT_METHOD_VIDEO_TITLE)
