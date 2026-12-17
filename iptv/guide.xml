@@ -28,61 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261216182238 +0000" stop="20261216191338 +0000" channel="Red Bull TV.en"><title>BIKE: Shires – Celebrating What Makes UK Riding Great</title>
-<desc>Showcasing the best UK riders, trails, landscapes and ever-changing weather—Narrated by Rob Warner.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOER1HDV580LXZQQJP14.jpeg/a:p/im/MI202401111236_Artwork_2_3_SI201710070988.jpeg"/>
-<episode-num system="original-air-date">2026-12-15 00:31:42</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216191338 +0000" stop="20261216193532 +0000" channel="Red Bull TV.en"><title>BMX: Bas Keep: More Walls – With Sebastian Keep</title>
-<desc>BMX star Sebastian Keep rides makeshift ramps and obstacles in the urban landscape of city centres in the UK.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO84SK8G2XS2IV91WGZB.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/bas-keep-more-walls-cover-art.jpeg"/>
-<episode-num system="original-air-date">2026-12-15 01:22:42</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216193532 +0000" stop="20261216201217 +0000" channel="Red Bull TV.en"><title>BIKE: Brandon Semenuk – Steps to the Top</title>
-<desc>See how a Canadian MTB star wins his fourth Red Bull Rampage, proving he is one of the best in the world.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO6M66KREZV6RWACY2CC.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/Brandon%20Semenuk%20%E2%80%93%20Steps%20to%20the%20Top_vertical.jpg"/>
-<episode-num system="original-air-date">2026-12-15 01:44:36</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216201217 +0000" stop="20261216204807 +0000" channel="Red Bull TV.en"><title>BIKE: Don’t Look Down – Sky-high Stunts</title>
-<desc>At 2,000ft and freezing cold, Kriss Kyle rides a BMX park in the sky with daring skill and bold engineering.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOUVT1318PRLX1XXW4NC.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202109070030_Artwork_2_3_DontLookDown.jpeg"/>
-<episode-num system="original-air-date">2026-12-15 02:21:21</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216204807 +0000" stop="20261216215724 +0000" channel="Red Bull TV.en"><title>SNOW: Legend Has It – Decades of Epic Moments</title>
-<desc>The mythology of extraordinary ski and snowboard events Teton Gravity Research captured over three decades.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO1EG5EW64BJXVZJ1X85.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/LegendHasIt_portrait.jpg"/>
-<episode-num system="original-air-date">2026-11-16 10:10:08</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216215724 +0000" stop="20261216222019 +0000" channel="Red Bull TV.en"><title>SNOWBOARDING: Brothers McMorris – Three Disciplines</title>
-<desc>Canadian snowboard bros Mark and Craig McMorris meet their childhood hero, Eero Ettala, in Finland.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOD4GLRBUBM8D31N884M.jpeg/a:p/im/MI201903040190_Artwork_2_3_SI201905140330.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 07:09:16</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216222019 +0000" stop="20261216232145 +0000" channel="Red Bull TV.en"><title>SNOWBOARDING: Anna Gasser – The Spark Within</title>
-<desc>A two-time Olympic gold medallist and World Champion, lands the hardest tricks that changed the sport forever!</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO4A4BX9I6VF0D0H4EWD.jpeg/a:p/im/MI202105170778_Artwork_2_3_TheSparkWithin.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 07:32:11</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216232145 +0000" stop="20261216234325 +0000" channel="Red Bull TV.en"><title>SNOWBOARDING: The Obstacle Course – Sébastien Toutant</title>
-<desc>Snowboarding legend Seb Toots returns to the snow for one of his most technical and challenging runs.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOR3YW5GX2MP3C1P5T0S.jpeg/a:p/im/MI202203170917_Artwork_2_3_SebTootsObstacleCourse.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 08:33:37</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216234325 +0000" stop="20261216235910 +0000" channel="Red Bull TV.en"><title>SNOW: Nadine Wallner: Now or Never – Making of a Pro</title>
-<desc>Hear the story of Nadine Wallner's rise to freeride world champion and how a bad leg break changed her focus.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOL9H99AGF1W2C5HESHK.jpeg/a:p/im/MI201901040002_Artwork_2_3_SI202405260282.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 08:55:17</episode-num>
-<date>2026</date></programme>
-  <programme start="20261216235910 +0000" stop="20261217002510 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Tony Hawk and influential figures like Jason Paul and Pasha Petkuns tell the story of competitive freerunning.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO3FAG1HQUZ741L07IW2.jpeg/a:p/im/MI202103100215_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 14:47:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217002510 +0000" stop="20261217005110 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Hear top stars like share what drives them to dive and take the world’s oldest extreme sport to new heights.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONW0LDIT8I9L4HWKESW.jpeg/a:p/im/MI202112150389_Artwork_2_3_SI201906200360.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 13:55:29</episode-num>
-<date>2026</date></programme>
   <programme start="20261217005110 +0000" stop="20261217011710 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
 <desc>Three athletes from three different backgrounds use freestyle football to showcase their athleticism.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOH0WN55GC8JQLR84TGM.jpeg/a:p/im/MI202012020377_SeriesPackshot_2_3_SI202310180234.jpeg"/>
@@ -283,6 +228,11 @@
 <icon src="https://img.liiift.io/v1/DAM/FOD4GLRBUBM8D31N884M.jpeg/a:p/im/MI201903040190_Artwork_2_3_SI201905140330.jpeg"/>
 <episode-num system="original-air-date">2026-12-14 07:09:16</episode-num>
 <date>2026</date></programme>
+  <programme start="20261217185736 +0000" stop="20261217195902 +0000" channel="Red Bull TV.en"><title>SNOWBOARDING: Anna Gasser – The Spark Within</title>
+<desc>A two-time Olympic gold medallist and World Champion, lands the hardest tricks that changed the sport forever!</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO4A4BX9I6VF0D0H4EWD.jpeg/a:p/im/MI202105170778_Artwork_2_3_TheSparkWithin.jpeg"/>
+<episode-num system="original-air-date">2026-12-14 07:32:11</episode-num>
+<date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
   </channel>
@@ -302,11 +252,6 @@
     <display-name>RTL Zwee</display-name>
     <icon src="https://iptv-epg.org/images/oHSmItP6WtPBct623O8G2WwY1UUKinaauYHEqQcVkJSEsQDupbBGhIXVqycpGDDKb6tbS71i4meL--qsxVwayBEazAz7nFhF2bF3ODnkZwi2DIDY"/>
   </channel>
-  <programme start="20261216010000 +0000" stop="20261216060000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
-    <date>2026</date>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <title lang="en">RTL Radio Web TV</title>
-  </programme>
   <programme start="20261216060000 +0000" stop="20261216070000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
     <date>2026</date>
     <desc lang="en">RTL Radio Web TV.</desc>
