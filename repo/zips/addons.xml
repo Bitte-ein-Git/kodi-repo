@@ -764,7 +764,7 @@ CI &amp; build changes
             <icon>icon.png</icon>
         </assets>
 	</extension>
-</addon><addon id="script.module.xstreamscraper" name="[COLOR darkorange]» Autom. Quellen-Suche[/COLOR]" provider-name="Bitte-ein-Git!" version="fordy-2026.12.10.1">
+</addon><addon id="script.module.xstreamscraper" name="[COLOR darkorange]» Autom. Quellen-Suche[/COLOR]" provider-name="Bitte-ein-Git!" version="fordy-2026.12.17">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="plugin.video.vavooto" version="2026.12.09.3" />
