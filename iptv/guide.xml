@@ -28,41 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261217215427 +0000" stop="20261217222103 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Explore the evolution of kiteboarding and see how events like Red Bull King of the Air push its progression.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOKQFKA73PEZEJ9Z4DMU.jpeg/a:p/im/MI202112070182_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 14:21:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217222103 +0000" stop="20261217224703 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Learn how Red Bull Red Bull Rampage and Formation have pushed the boundaries of progression in freeride MTB.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FON23K9L6AVHQVF2FN9B.jpeg/a:p/im/MI202112070181_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 10:55:38</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217224703 +0000" stop="20261217230445 +0000" channel="Red Bull TV.en"><title>ACTION: Ultimate Rush – The Peak of Action Sports</title>
-<desc>Markus Eder and film director Christoph Thoresen reflect on two special years of creating their masterpiece.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOCIKBECKV2BY52B368W.jpeg/a:p/im/MI202104130416_Artwork_2_3_TheUltimateRun.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 13:11:12</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217230445 +0000" stop="20261217233429 +0000" channel="Red Bull TV.en"><title>ACTION: Human Pinball – Pasha Petkuns Becomes the Ball</title>
-<desc>Latvian freerunner Pasha Petkuns takes on a challenge inside a huge-scale pinball machine – and he's the ball!</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOKU5GR4VT2B7FRVWR7K.jpeg/a:p/im/MI202103150223_Artwork_2_3_HumanPinball.jpeg"/>
-<episode-num system="original-air-date">2026-12-14 11:39:19</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217233429 +0000" stop="20261217235959 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
-<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
-<date>2026</date></programme>
-  <programme start="20261217235959 +0000" stop="20261218001729 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>Climbing stars tackle deep-water soloing routes, revealing the raw beauty of this thrilling sport.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO9K5C4BI7BP5DYJ1VGT.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode1_portrait.jpg"/>
-<episode-num system="original-air-date">2026-11-16 18:20:12</episode-num>
-<date>2026</date></programme>
-  <programme start="20261218001729 +0000" stop="20261218003436 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>The climbing stars team faces fears as they climb solo, proving the toughest routes test mind as well as body.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO804IR3N2KCMCLDAUXH.png/a:p/im:i:f_jpg/Reel%20Rock_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 18:37:06</episode-num>
-<date>2026</date></programme>
   <programme start="20261218003436 +0000" stop="20261218005513 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
 <desc>A blind adventure athlete takes on a towering rock face in a bold journey of trust, grit and courage.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FO7ISIZ18I36ZHXPB1VZ.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode3_portrait.jpg"/>
@@ -288,6 +253,41 @@
 <icon src="https://img.liiift.io/v1/DAM/FO9K5C4BI7BP5DYJ1VGT.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode1_portrait.jpg"/>
 <episode-num system="original-air-date">2026-11-16 18:20:12</episode-num>
 <date>2026</date></programme>
+  <programme start="20261218211417 +0000" stop="20261218213124 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>The climbing stars team faces fears as they climb solo, proving the toughest routes test mind as well as body.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO804IR3N2KCMCLDAUXH.png/a:p/im:i:f_jpg/Reel%20Rock_Portrait_Art%20Work.jpg"/>
+<episode-num system="original-air-date">2026-11-16 18:37:06</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218213124 +0000" stop="20261218215201 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>A blind adventure athlete takes on a towering rock face in a bold journey of trust, grit and courage.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO7ISIZ18I36ZHXPB1VZ.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode3_portrait.jpg"/>
+<episode-num system="original-air-date">2026-11-16 18:54:13</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218215201 +0000" stop="20261218221555 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>A climbing legend and leaves titles behind to take on a bold first ascent of Japan's Mt. Mizugaki.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOQMMMG5PEXT0ZCAJBYS.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
+<episode-num system="original-air-date">2026-11-16 19:14:50</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218221555 +0000" stop="20261218224646 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>No rope means no room for error. Watch Chris Sharma pushes the limits of deep water soloing in Mallorca.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOZ2JLZ60TXPTVV6YCPV.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
+<episode-num system="original-air-date">2026-11-16 19:39:20</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218224646 +0000" stop="20261218230624 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>A skilled climber honours her late partner by facing their unfinished route in a heartfelt tribute.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO937V4GYCG6SNC6BPAY.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode6_portrait.jpg"/>
+<episode-num system="original-air-date">2026-12-14 14:24:32</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218230624 +0000" stop="20261218232228 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>A barefoot boulderer takes on a tough roof crack, showing unique skill and style in every bold move.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOK53H73DCHGZGI5GT6U.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode7_portrait.jpg"/>
+<episode-num system="original-air-date">2026-12-14 14:44:11</episode-num>
+<date>2026</date></programme>
+  <programme start="20261218232228 +0000" stop="20261218235400 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>A deeply personal journey to conquer a notoriously difficult, all-gear route known for its serious risk.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOD4IPJW3UG7K95QP9SK.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ReelRockSeason10Episode8_portrait.jpg"/>
+<episode-num system="original-air-date">2026-12-14 15:00:15</episode-num>
+<date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
   </channel>
@@ -307,11 +307,6 @@
     <display-name>RTL Zwee</display-name>
     <icon src="https://iptv-epg.org/images/oHSmItP6WtPBct623O8G2WwY1UUKinaauYHEqQcVkJSEsQDupbBGhIXVqycpGDDKb6tbS71i4meL--qsxVwayBEazAz7nFhF2bF3ODnkZwi2DIDY"/>
   </channel>
-  <programme start="20261217010000 +0000" stop="20261217060000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
-    <date>2026</date>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <title lang="en">RTL Radio Web TV</title>
-  </programme>
   <programme start="20261217060000 +0000" stop="20261217070000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
     <date>2026</date>
     <desc lang="en">RTL Radio Web TV.</desc>
