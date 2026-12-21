@@ -44,6 +44,7 @@ class Globals(Singleton):
     OS_WEBOS = 32
 
     is_addon = 'inputstream.adaptive'
+    use_mpd_proxy = True
     na = 'not available'
     watchlist = 'watchlist'
     library = 'library'
@@ -53,6 +54,7 @@ class Globals(Singleton):
     langID = {'movie': 30165, 'series': 30166, 'season': 30167, 'episode': 30173, 'tvshow': 30166, 'video': 30173, 'event': 30174, 'live': 30174}
     KodiVersion = int(xbmc.getInfoLabel('System.BuildVersion').split('.')[0])
     dtid_android = 'A43PXU4ZN2AL1'
+    dtid_android_parent = 'A1MPSLFC7L5AFK'
     dtid_web = 'AOAGZA014O5RE'
     headers_android = {'Accept-Charset': 'utf-8', 'User-Agent': 'Dalvik/2.1.0 (Linux; U; Android 11; SHIELD Android TV RQ1A.210105.003)',
                        'X-Requested-With': 'com.amazon.avod.thirdpartyclient', 'x-gasc-enabled': 'true'}
@@ -109,8 +111,11 @@ class Globals(Singleton):
             self._globals['platform'] |= self.OS_ANDROID
         if xbmc.getCondVisibility('system.platform.webos'):
             self._globals['platform'] |= self.OS_WEBOS
-        if (xbmcvfs.exists('/etc/os-release')) and ('libreelec' in xbmcvfs.File('/etc/os-release').read()):
-            self._globals['platform'] |= self.OS_LE
+        if xbmcvfs.exists('/etc/os-release'):
+            with xbmcvfs.File('/etc/os-release') as f_os:
+                os_rel = f_os.read()
+            if 'libreelec' in os_rel:
+                self._globals['platform'] |= self.OS_LE
 
         # Save the language code for HTTP requests and set the locale for l10n
         loc = getdefaultlocale()[0]
@@ -127,7 +132,14 @@ class Globals(Singleton):
         ]
 
     def __getattr__(self, name):
+        if name == 'pluginhandle':
+            return int(argv[1]) if (1 < len(argv)) and argv[0] else -1
         return self._globals[name]
+
+    def reloadAddon(self):
+        addon = Addon()
+        self._globals['addon'] = addon
+        return addon
 
     def InitialiseProvider(self, mid, burl, atv, pv, did):
         self._globals['MarketID'] = mid
@@ -135,34 +147,58 @@ class Globals(Singleton):
         self._globals['ATVUrl'] = atv
         self._globals['UsePrimeVideo'] = pv
         self._globals['deviceID'] = did
-        ds = int('0' + self._globals['addon'].getSetting('data_source'))
+        _s = Settings()
+        ds = _s.data_source
 
         if ds == 0:
             from .web_api import PrimeVideo
         elif ds == 1:
             from .android_api import PrimeVideo
-        elif ds == 2:
-            from .atv_api import PrimeVideo
-        if 'pv' not in self._globals:
-            self._globals['pv'] = PrimeVideo(self, Settings())
+        cur_pv = self._globals.get('pv')
+        if cur_pv is None or not isinstance(cur_pv, PrimeVideo) or getattr(cur_pv, '_active_mid', None) != mid:
+            self._globals['pv'] = PrimeVideo(self, _s)
+            self._globals['pv']._active_mid = mid
+        if hasattr(self._globals['pv'], 'configure_runtime'):
+            self._globals['pv'].configure_runtime()
 
 
 class Settings(Singleton):
     """ A singleton instance of various settings that could be needed to reload during runtime """
     _g = Globals()
-    _gs = _g.addon.getSetting
-    _integer = 'int("0" + self._gs("%s"))'
-    _bool_true = 'self._gs("%s") == "true"'
-    _bool_false = 'self._gs("%s") == "false"'
-    _ret_types = {_integer: ['playmethod', 'browser', 'items_perpage', 'tvdb_art', 'tmdb_art', 'region', 'skip_scene', 'data_source', 'send_vp', 'stream_quality'],
-                  _bool_true:
-                      ['useshowfanart', 'disptvshow', 'paycont', 'logging', 'json_dump', 'json_dump_collisions', 'sub_stretch', 'log_http', 'remotectrl',
-                       'remote_vol', 'multiuser', 'wl_export', 'audio_description', 'pv_episode_thumbnails', 'tld_episode_thumbnails', 'use_h265', 'enable_atmos',
-                       'profiles', 'show_pass', 'enable_uhd', 'show_recents', 'preload_seasons', 'preload_all_seasons', 'wvl1_device', 'search_history',
-                       'hide_trailers', 'export_not_aired', 'show_cats', 'l3_request_hd'],
-                  _bool_false: ['json_dump_raw', 'ssl_verif', 'proxy_mpdalter']}
+    _INT_SETTINGS = frozenset([
+        'playmethod', 'browser', 'items_perpage', 'tvdb_art', 'tmdb_art', 'region',
+        'skip_scene', 'data_source', 'send_vp', 'stream_quality'
+    ])
+    _BOOL_TRUE_SETTINGS = frozenset([
+        'useshowfanart', 'disptvshow', 'paycont', 'logging', 'json_dump', 'json_dump_collisions',
+        'sub_stretch', 'log_http', 'remotectrl', 'remote_vol', 'multiuser', 'wl_export',
+        'audio_description', 'pv_episode_thumbnails', 'tld_episode_thumbnails', 'use_h265',
+        'enable_atmos', 'profiles', 'show_pass', 'enable_uhd', 'show_recents',
+        'preload_seasons', 'preload_all_seasons', 'wvl1_device', 'search_history',
+        'hide_trailers', 'export_not_aired', 'show_cats', 'l3_request_hd'
+    ])
+    _BOOL_FALSE_SETTINGS = frozenset([
+        'json_dump_raw', 'ssl_verif'
+    ])
+
+    def __init__(self):
+        self._cache = {}
+
+    def reset(self):
+        self._cache.clear()
+        self._g.reloadAddon()
+
+    def _gs(self, name):
+        return self._g.addon.getSetting(name)
 
     def __getattr__(self, name):
+        if name in self._cache:
+            return self._cache[name]
+        val = self._read_setting(name)
+        self._cache[name] = val
+        return val
+
+    def _read_setting(self, name):
         if name in ['MOVIE_PATH', 'TV_SHOWS_PATH']:
             export = self._g.DATA_PATH
             if self._gs('enablelibraryfolder') == 'true':
@@ -205,17 +241,20 @@ class Settings(Singleton):
             primecol = self._gs('primecol')
             return primecol if primecol else 'FF00A8E0'
 
-        value = None
-        for cmd in self._ret_types:
-            if self._ret_types[cmd].count(name) > 0:
-                value = eval(cmd % name)
-
-        value = self._gs(name) if value is None else value
-        return value
+        if name in self._INT_SETTINGS:
+            return int('0' + self._gs(name))
+        if name in self._BOOL_TRUE_SETTINGS:
+            return self._gs(name) == 'true'
+        if name in self._BOOL_FALSE_SETTINGS:
+            return self._gs(name) == 'false'
+        return self._gs(name)
 
     def __setattr__(self, name, value):
         if not name.startswith('_'):
             self._g.addon.setSetting(name, value)
+            self._cache.clear()
+        else:
+            super(Settings, self).__setattr__(name, value)
 
 
 def jsonRPC(method, props='', param=None):
@@ -335,13 +374,16 @@ def get_user_lang(cj=None, iso6392=False):
     from .users import loadUser
     from .l10n import datetimeParser as dtp
     _s = Settings()
-    if cj is None:
-        cj = MechanizeLogin()
-    l = loadUser('lang') if _s.data_source == 1 else cj.get('lc-main-av')
+    if _s.data_source == 1:
+        l = loadUser('lang')
+    else:
+        if cj is None:
+            cj = MechanizeLogin()
+        l = cj.get('lc-main-av')
     return dtp.get(l, dtp['en_US'])['iso6392'] if iso6392 else l
 
 
-def MechanizeLogin(preferToken=False):
+def MechanizeLogin(preferToken=False, silent=False):
     _s = Settings()
     if preferToken:
         from .login import getToken
@@ -360,6 +402,9 @@ def MechanizeLogin(preferToken=False):
             return cj
         except:
             pass
+
+    if silent:
+        return False
 
     if _s.data_source == 1 and preferToken and cookie:
         _g = Globals()

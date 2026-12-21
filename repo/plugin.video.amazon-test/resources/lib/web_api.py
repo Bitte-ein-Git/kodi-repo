@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 
 import json
-import pickle
 import re
 import time
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from urllib.parse import quote_plus, unquote_plus, quote
 
@@ -13,7 +13,8 @@ import xbmc, xbmcplugin, xbmcgui
 
 from .singleton import Singleton
 from .common import key_exists, return_item, return_value, sleep, findKey, MechanizeLogin, decode_token, get_key
-from .network import getURL, getURLData, FQify, GrabJSON, LocaleSelector
+from .network import getURL, getURLData, FQify, GrabJSON, GrabJSONParallel, LocaleSelector
+from .db import init_dbs, SQLiteVideoData
 from .logging import Log
 from .itemlisting import setContentAndView, addVideo, addDir
 from .users import loadUsers, loadUser, saveUserCookies, switchUser
@@ -27,8 +28,9 @@ class PrimeVideo(Singleton):
 
     _catalog = {}  # Catalog cache
     _videodata = {'urn2gti': {}}  # Video data cache
-    _catalogCache = None  # Catalog cache file name
-    _videodataCache = None  # Video data cache file name
+    _menuDb = None
+    _videoDb = None
+    _dbLock = None
     _separator = '/'  # Virtual path separator
 
     def __init__(self, globalsInstance, settingsInstance):
@@ -57,46 +59,54 @@ class PrimeVideo(Singleton):
         self._LoadCache()
 
     def _Flush(self, bFlushCacheData=True, bFlushVideoData=False):
-        """ Cache catalog and video data """
+        """ Cache catalog and video data into central SQLite databases """
+        if self._menuDb is None or self._videoDb is None:
+            self._LoadCache()
 
-        if bFlushCacheData:
-            with open(self._catalogCache, 'wb+') as fp:
-                pickle.dump(self._catalog, fp, -1)
+        if bFlushCacheData and self._catalog:
+            now = int(time.time())
+            exp = int(self._catalog.get('expiration', now + self._s.catalogCacheExpiry))
+            try:
+                cat_json = json.dumps(self._catalog, separators=(',', ':'))
+                with self._dbLock:
+                    with self._menuDb:
+                        self._menuDb.execute(
+                            'INSERT OR REPLACE INTO menu_cache (market_id, expiration, catalog_json, updated_at) VALUES (?, ?, ?, ?)',
+                            (self._g.MarketID, exp, cat_json, now)
+                        )
+            except Exception as exc:
+                Log(f'Failed to flush catalog to menuCache.db: {exc}', Log.ERROR)
+
         if bFlushVideoData:
-            with open(self._videodataCache, 'w+') as fp:
-                bPretty = self._s.logging
-                json.dump(self._videodata, fp, indent=2 if bPretty else None, separators=None if bPretty else (',', ':'), sort_keys=True)
+            try:
+                if isinstance(self._videodata, SQLiteVideoData):
+                    self._videodata.flush()
+            except Exception as exc:
+                Log(f'Failed to flush videodata to videoCache.db: {exc}', Log.ERROR)
 
     def _LoadCache(self):
-        """ Load cached catalog and video data """
-        from os.path import join as OSPJoin
-        from xbmcvfs import exists, delete
+        """ Load cached catalog and video data from menuCache.db and videoCache.db """
+        self._menuDb, self._videoDb, self._dbLock = init_dbs(self._g.DATA_PATH, self._g.MarketID)
+        self._videodata = SQLiteVideoData(self._videoDb, self._dbLock, self._g.MarketID)
+        self._catalog = {}
 
-        self._catalogCache = OSPJoin(self._g.DATA_PATH, f'PVCatalog{self._g.MarketID}.pvcp')
-        self._videodataCache = OSPJoin(self._g.DATA_PATH, f'PVVideoData{self._g.MarketID}.pvdp')
-
-        if exists(self._videodataCache):
-            try:
-                with open(self._videodataCache, 'r') as fp:
-                    data = json.load(fp)
-                if 'urn2gti' not in data:
-                    raise Exception('Old, unsafe cache data')
-                self._videodata = data
-            except:
-                Log(f'Removing corrupted cache file “{self._videodataCache}”', Log.DEBUG)
-                delete(self._videodataCache)
-                self._g.dialog.notification('Corrupted video cache', 'Unable to load the video cache data', xbmcgui.NOTIFICATION_ERROR)
-
-        if exists(self._catalogCache):
-            try:
-                with open(self._catalogCache, 'rb') as fp:
-                    cached = pickle.load(fp)
-                if time.time() < cached['expiration']:
-                    self._catalog = cached
-            except:
-                Log(f'Removing corrupted cache file “{self._catalogCache}”', Log.DEBUG)
-                delete(self._catalogCache)
-                self._g.dialog.notification('Corrupted catalog cache', 'Unable to load the catalog cache data', xbmcgui.NOTIFICATION_ERROR)
+        try:
+            with self._dbLock:
+                cur = self._menuDb.execute(
+                    'SELECT expiration, catalog_json FROM menu_cache WHERE market_id = ?',
+                    (self._g.MarketID,)
+                )
+                row = cur.fetchone()
+            if row is not None:
+                exp, raw_json = row
+                if time.time() < exp:
+                    self._catalog = json.loads(raw_json, object_pairs_hook=OrderedDict)
+        except Exception as exc:
+            Log(f'Corrupted catalog cache in menuCache.db: {exc}', Log.WARNING)
+            with self._dbLock:
+                with self._menuDb:
+                    self._menuDb.execute('DELETE FROM menu_cache WHERE market_id = ?', (self._g.MarketID,))
+            self._g.dialog.notification('Corrupted catalog cache', 'Unable to load the catalog cache data', xbmcgui.NOTIFICATION_ERROR)
 
     def _BeautifyText(self, title):
         """ Correct stylistic errors in Amazon's titles """
@@ -165,7 +175,7 @@ class PrimeVideo(Singleton):
                 if p.get('isDefault', False):
                     self._catalog['profiles']['default'] = p['id']
                 self._catalog['profiles'][p['id']] = {
-                    'title': p.get('name', 'Default').encode('utf-8'),
+                    'title': p.get('name', 'Default'),
                     'metadata': {'artmeta': {'thumb': p['avatarUrl']}},
                     'verb': f"pv/profiles/switch/{p['id']}",
                     'endpoint': p['switchLink'],
@@ -250,6 +260,7 @@ class PrimeVideo(Singleton):
 
             if path[1] == self._catalog['profiles']['active']:
                 if not_selected:
+                    self.BuildRoot()
                     List(home)
             else:
                 self._g.dialog.notification(self._g.addon.getAddonInfo('name'), 'Profile switching unavailable at the moment, please try again', time=1000, sound=False)
@@ -271,7 +282,6 @@ class PrimeVideo(Singleton):
     def DeleteCache(self, clear=0):
         """ Pops up a dialog asking cache purge confirmation """
         from .dialogs import PV_ClearCache
-        from xbmcvfs import delete
 
         # ClearCache.value returns a boolean bitmask
         if 0 == clear:
@@ -279,16 +289,21 @@ class PrimeVideo(Singleton):
         if 0 > clear:
             return
 
-        # Clear catalog (PVCP)
+        # Clear catalog (menuCache.db)
         if 1 & clear:
             self._catalog = {}
-            delete(self._catalogCache)
+            if self._menuDb is not None:
+                with self._dbLock:
+                    with self._menuDb:
+                        self._menuDb.execute('DELETE FROM menu_cache WHERE market_id = ?', (self._g.MarketID,))
             Log('Deleting catalog', Log.DEBUG)
 
-        # Clear video data (PVDP)
+        # Clear video data (videoCache.db)
         if 2 & clear:
-            self._videodata = {'urn2gti': {}}
-            delete(self._videodataCache)
+            if isinstance(self._videodata, SQLiteVideoData):
+                self._videodata.clear_market()
+            else:
+                self._videodata = SQLiteVideoData(self._videoDb, self._dbLock, self._g.MarketID)
             Log('Deleting video data', Log.DEBUG)
 
         del clear
@@ -330,7 +345,7 @@ class PrimeVideo(Singleton):
             self._UpdateProfiles(home)
 
         # Profil PIN required
-        if home.get('pageType') == 'ATVProfiles':
+        if home.get('pageType') == 'ATVProfiles' or (len(home) == 2 and 'profiles' in home):
             self.Profile(self._separator.join(['switch', self._catalog['profiles']['active']]))
             return self.BuildRoot()
 
@@ -497,13 +512,26 @@ class PrimeVideo(Singleton):
                 nodeKeys.pop(nodeKeys.index('nextPage'))
                 nodeKeys.append('nextPage')
 
+        # Batch-Preload aller benötigten GTIs (inkl. Kind-/Parent-GTIs) in einer einzigen SQLite-Abfrage
+        if isinstance(self._videodata, SQLiteVideoData) and nodeKeys:
+            self._videodata.preload(nodeKeys)
+            extra_keys = []
+            for k in nodeKeys:
+                if k in self._videodata:
+                    vd_entry = self._videodata[k]
+                    extra_keys.extend(vd_entry.get('children', []))
+                    if 'parent' in vd_entry:
+                        extra_keys.append(vd_entry['parent'])
+            if extra_keys:
+                self._videodata.preload(extra_keys)
+
         ft_exp = (2, 0, 1, 3, 0, 2)
         folderType = 0 if 'root' == path else 1
         folderTypeList = []
         for key in nodeKeys:
             entry = deepcopy(self._videodata[key]) if key in self._videodata else node[key]
             title = entry.get('title', nodeName)
-            itemPathURI = f"{path if key not in 'Watchlist' else 'root'}{self._separator}{quote_plus(key.encode('utf-8'))}"
+            itemPathURI = f"{path if key != 'Watchlist' else 'root'}{self._separator}{quote_plus(key.encode('utf-8'))}"
             ctxitems = []
 
             # Squash single season tv shows
@@ -548,7 +576,7 @@ class PrimeVideo(Singleton):
                 for k, v in self._videodata[pid]['metadata']['artmeta'].items():
                     if k not in entry['metadata']['artmeta']:
                         entry['metadata']['artmeta'][k] = v
-                for k in ['cast', 'genres', 'director']:
+                for k in ['cast', 'genre', 'director']:
                     if k not in entry['metadata']['videometa'] and k in self._videodata[pid]['metadata']['videometa']:
                         entry['metadata']['videometa'][k] = self._videodata[pid]['metadata']['videometa'][k]
             # In case of tv shows find the oldest season and apply its art
@@ -633,8 +661,8 @@ class PrimeVideo(Singleton):
                 if 4 == folderType and 1 > infoLabel.get('episode', 0):
                     continue
                 if export and 4 == folderType and bIsVideo:
-                    if 'episode' not in infoLabel or 'season' not in infoLabel or 'tvshowtitle' not in infoLabel or 'trailer' in infoLabel['title']:
-                        break
+                    if 'episode' not in infoLabel or 'season' not in infoLabel or 'tvshowtitle' not in infoLabel or 'trailer' in infoLabel['title'].lower():
+                        continue
                 addVideo(title, key, infoLabel, cm=ctxitems, export=export) if bIsVideo else addDir(title, str(folder), url, infoLabel, cm=ctxitems)
                 if export and folder:
                     self.Browse(itemPathURI, export=ft_exp[folderType])
@@ -642,8 +670,10 @@ class PrimeVideo(Singleton):
         if not export:
             # Set sort method and view
             # leave folderType if its a single content list or use the most common foldertype for mixed content, except episodes or seasons (it will break sorting)
-            folderType = folderType if 2 > len(set(folderTypeList)) else \
-            sorted([(folderTypeList.count(x), x) for x in set(folderTypeList) if x not in [3, 4]], reverse=True)[0][1]
+            if 2 <= len(set(folderTypeList)):
+                filtered_types = [(folderTypeList.count(x), x) for x in set(folderTypeList) if x not in [3, 4]]
+                candidates = filtered_types if filtered_types else [(folderTypeList.count(x), x) for x in set(folderTypeList)]
+                folderType = sorted(candidates, reverse=True)[0][1]
             # https://codedocs.xyz/xbmc/xbmc/group__python__xbmcplugin.html#ga85b3bff796fd644fb28f87b136025f40
             xbmcplugin.addSortMethod(self._g.pluginhandle, [
                 xbmcplugin.SORT_METHOD_NONE,  # Root
@@ -743,6 +773,7 @@ class PrimeVideo(Singleton):
                 return datestr
 
             # Try to decode the date as localized format
+            p = None
             try:
                 p = self._dateParserData[lang]['deconstruct'].search(datestr.lower())
             except: pass
@@ -859,40 +890,84 @@ class PrimeVideo(Singleton):
             elif 'images' in item:
                 o[urn]['metadata']['artmeta']['thumb'] = MaxSize(findKey('url', item['images']))
 
-        def AddSeason(oid, o, bCacheRefresh, url):
+        def _fetch_tv_ancestor_show(episode_gti):
+            """Ermittelt den übergeordneten Serien-Knoten (SHOW) einer Episode via GetPlaybackResources."""
+            try:
+                suc, res = getURLData(
+                    'catalog/GetPlaybackResources',
+                    episode_gti,
+                    silent=True,
+                    extra=True,
+                    useCookie=cj if cj else True,
+                    opt='&titleDecorationScheme=primary-content',
+                    dRes='CatalogMetadata'
+                )
+                if suc and isinstance(res, dict):
+                    family = res.get('catalogMetadata', {}).get('family', {}).get('tvAncestors', [])
+                    for a in family:
+                        if a.get('catalog', {}).get('type') == 'SHOW':
+                            return a['catalog']
+            except Exception:
+                pass
+            return None
+
+        def _apply_show_parent(seasonGTI, parent_cat):
+            """Verknüpft eine Staffel und ihre Siblings deterministisch mit dem Serien-Parent-Knoten."""
+            if not parent_cat or seasonGTI not in self._videodata:
+                return None, False
+            pid = parent_cat['id']
+            self._videodata[seasonGTI]['parent'] = pid
+            if pid not in self._videodata:
+                self._videodata[pid] = {
+                    'title': parent_cat['title'],
+                    'metadata': {'videometa': {'mediatype': 'tvshow'}},
+                    'children': [seasonGTI]
+                }
+            else:
+                if 'children' not in self._videodata[pid]:
+                    self._videodata[pid]['children'] = []
+                if seasonGTI not in self._videodata[pid]['children']:
+                    self._videodata[pid]['children'].append(seasonGTI)
+            for gti in self._videodata[seasonGTI].get('siblings', []):
+                if gti in self._videodata:
+                    self._videodata[gti]['parent'] = pid
+                if gti not in self._videodata[pid]['children']:
+                    self._videodata[pid]['children'].append(gti)
+            return pid, True
+
+        def AddSeason(oid, o, bCacheRefresh, url, preloaded_data=None, pending_ancestors=None):
             """ Given a season, adds TV Shows to the catalog """
             urn = ExtractURN(url)
             parent = None
             season = {}
             bUpdatedVideoData = False
-            if bCacheRefresh or (urn not in self._videodata['urn2gti']):
+            if bCacheRefresh or (not urn) or (urn not in self._videodata['urn2gti']) or (self._videodata['urn2gti'][urn] not in self._videodata):
                 # Find the show the season belongs to
                 url += ('' if 'episodeListSize' in url else ('&' if '?' in url else '?') + 'episodeListSize=9999')
-                bUpdatedVideoData |= ParseSinglePage(oid, season, bCacheRefresh, url=url)
-                seasonGTI = self._videodata['urn2gti'][urn]
-                try:
-                    # Query an episode to find its ancestors
-                    family = getURLData('catalog/GetPlaybackResources', self._videodata[seasonGTI]['children'][0], silent=True, extra=True, useCookie=True,
-                                        opt='&titleDecorationScheme=primary-content', dRes='CatalogMetadata')[1]['catalogMetadata']['family']['tvAncestors']
-                    # Grab the 'SHOW' ancestor ({SHOW: [{SEASON: [EPISODE, …], …}])
-                    parent = [a['catalog'] for a in family if 'SHOW' == a['catalog']['type']][0]
-                except: pass
-                if parent:
-                    # {'id': gti, 'title': …, 'type': 'SHOW', …}
-                    pid = parent['id']
-                    self._videodata[seasonGTI]['parent'] = pid
-                    self._videodata[pid] = {'title': parent['title'], 'metadata': {'videometa': {'mediatype': 'tvshow'}}, 'children': [seasonGTI]}
-                    for gti in self._videodata[seasonGTI]['siblings']:
-                        self._videodata[gti]['parent'] = pid
-                        if gti not in self._videodata[pid]['children']:
-                            self._videodata[pid]['children'].append(gti)
-                    parent = pid
-                    bUpdatedVideoData = True
+                bUpdatedVideoData |= ParseSinglePage(oid, season, bCacheRefresh, data=preloaded_data, url=url)
+                seasonGTI = self._videodata['urn2gti'].get(urn) if urn else None
+                if seasonGTI and seasonGTI in self._videodata:
+                    children = self._videodata[seasonGTI].get('children', [])
+                    if children:
+                        if pending_ancestors is not None:
+                            pending_ancestors.append((oid, o, season, seasonGTI, children[0]))
+                            return bUpdatedVideoData
+                        parent_cat = _fetch_tv_ancestor_show(children[0])
+                        if parent_cat:
+                            parent, upd = _apply_show_parent(seasonGTI, parent_cat)
+                            bUpdatedVideoData |= upd
             else:
                 parent = self._videodata[self._videodata['urn2gti'][urn]].get('parent')
+                if parent and (parent not in self._videodata):
+                    parent = None
+                if (not parent) or (oid == parent):
+                    bUpdatedVideoData |= ParseSinglePage(oid, season, bCacheRefresh, url=url)
             bSeasonOnly = (not parent) or (oid == parent)
             if not bSeasonOnly:
-                o[parent] = deepcopy(self._videodata[parent])
+                if parent not in o:
+                    o[parent] = deepcopy(self._videodata[parent])
+                else:
+                    o[parent].update(deepcopy(self._videodata[parent]))
                 o = o[parent]
             for sid in season:
                 o[sid] = season[sid]
@@ -904,7 +979,7 @@ class PrimeVideo(Singleton):
             """
             urn = ExtractURN(url)
             # Load from cache, if available
-            if (not bCacheRefresh) and (urn in self._videodata['urn2gti']) and (self._videodata['urn2gti'][urn] in self._videodata):
+            if (not bCacheRefresh) and urn and (urn in self._videodata['urn2gti']) and (self._videodata['urn2gti'][urn] in self._videodata):
                 gti = self._videodata['urn2gti'][urn]
                 vd = self._videodata[gti]
                 # Movie
@@ -917,17 +992,22 @@ class PrimeVideo(Singleton):
                 bEpisodesOnly = oid == gti
                 siblings = [] if bEpisodesOnly else vd['siblings'][:]
                 siblings.append(gti)
-                siblings = sorted(siblings, key=(lambda k: self._videodata[k]['metadata']['videometa']['season']))
+                if isinstance(self._videodata, SQLiteVideoData):
+                    self._videodata.preload(siblings)
+                siblings = sorted(siblings, key=(lambda k: get_key(0, self._videodata.get(k, {}), 'metadata', 'videometa', 'season')))
                 for gti in siblings:
                     # Add season if we're not inside a season already
-                    if (not bEpisodesOnly) and (gti not in o):
-                        o[gti] = deepcopy(self._videodata[gti])
+                    if not bEpisodesOnly:
+                        if gti not in o:
+                            o[gti] = deepcopy(self._videodata[gti])
+                        else:
+                            o[gti].update(deepcopy(self._videodata[gti]))
                         dest = o[gti]
                     else:
-                        o = deepcopy(self._videodata[gti])
+                        o.update(deepcopy(self._videodata[gti]))
                         dest = o
                     # Add cached episodes
-                    for c in dest['children']:
+                    for c in dest.get('children', []):
                         if c not in dest:
                             dest[c] = {}
                 return False
@@ -978,7 +1058,7 @@ class PrimeVideo(Singleton):
 
             if ('self' in state) and (oid not in state['self']):
                 res = [x for x in state['self'] if oid in (state['self'][x].get('compactGTI' if self._g.UsePrimeVideo else 'asins') or '')]
-                if len(res) > 1:
+                if res:
                     oid = res[0]
 
             # Find out if it's a live event. Custom parsing rules apply
@@ -1094,7 +1174,7 @@ class PrimeVideo(Singleton):
             if 'detail' not in state:
                 return bUpdated
 
-            if urn not in self._videodata['urn2gti']:
+            if urn and (urn not in self._videodata['urn2gti']):
                 self._videodata['urn2gti'][urn] = title_id
 
             # Both of these versions have been spotted in the wild
@@ -1284,263 +1364,350 @@ class PrimeVideo(Singleton):
 
         bUpdatedVideoData = False  # Whether or not the pvData has been updated
         pageNumber = 1  # Page number
+        pagesSinceFlush = 0
 
         while 0 < len(requestURLs):
-            requestURL = requestURLs.pop(0)  # rURLs: FIFO stack
-            o = obj
+            # Stufe: Wenn mehrere Folge-URLs (z.B. Episoden-Paginierung oder Siblings) in der Queue liegen,
+            # rufen wir den aktuellen Batch parallel über GrabJSONParallel ab.
+            batch_urls = []
+            while requestURLs and len(batch_urls) < 4:
+                u = requestURLs.pop(0)
+                if u is not None:
+                    u += ('' if 'episodeListSize' in u or '/api/' in u else ('&' if '?' in u else '?') + 'episodeListSize=9999')
+                batch_urls.append(u)
 
-            # Too many instances to track, append the episode finder to about every query and cross fingers
-            if requestURL is not None:
-                requestURL += ('' if 'episodeListSize' in requestURL or '/api/' in requestURL else ('&' if '?' in requestURL else '?') + 'episodeListSize=9999')
+            prefetched_batch = {}
+            urls_to_grab = [
+                u for u in batch_urls
+                if u is not None and 'lazyLoadData' not in obj and (
+                    bCacheRefresh or not ExtractURN(u) or ExtractURN(u) not in self._videodata['urn2gti']
+                )
+            ]
+            if len(urls_to_grab) > 1:
+                prefetched_batch = GrabJSONParallel(urls_to_grab, max_workers=4)
 
-            # Load content
-            bCouldNotParse = False
-            try:
-                cnt = None
-
-                # Use cached data, if available
-                if 'lazyLoadData' in o:
-                    cnt = o['lazyLoadData']
-                    del o['lazyLoadData']
-
-                # Load content from an external url
-                if not cnt:
-                    urn = ExtractURN(requestURL)
-                    if (not bCacheRefresh) and urn and (urn in self._videodata['urn2gti']):
-                        # There are no API endpoints for movie/series pages, so we handle them in a separate function
-                        bUpdatedVideoData |= ParseSinglePage(breadcrumb[-1], o, bCacheRefresh, url=requestURL)
-                        if 'lazyLoadURL' in o:
-                            if 'ref' not in o:
-                                o['ref'] = o['lazyLoadURL']
-                            del o['lazyLoadURL']
-                        continue
-                    else:
-                        cnt = GrabJSON(requestURL)
-
-                # Don't switch direct action for reference until we have content to show for it
-                if cnt and ('lazyLoadURL' in o):
-                    if 'ref' not in o:
-                        o['ref'] = o['lazyLoadURL']
-                    del o['lazyLoadURL']
-            except:
-                bCouldNotParse = True
-            if bCouldNotParse or (not cnt):
-                self._g.dialog.notification(getString(30251), requestURL[:48], xbmcgui.NOTIFICATION_ERROR)
-                Log(f'Unable to fetch the url: {requestURL}', Log.ERROR)
-                continue
-
-            # Submenus
-            mmpos = [len(breadcrumb)-i for i, x in enumerate(breadcrumb) if 'mmlinks' in x]
-            if len(mmpos) > 0 and (mmpos[0] == 1 or (mmpos[0] == 2 and 'genres' in breadcrumb[-1])):
-                catid = ''
-                for link in cnt['lists']['mainMenuLinks']:
-                    for lk in link.get('links', []):
-                        if 'heading' in lk.get('features', ''):
-                            catid = lk['id']
-                            if mmpos[0] == 1 and 'genres' in catid:
-                                o[lk['id']] = \
-                                    {'title': self._BeautifyText(lk['text']), 'lazyLoadURL': lk['href'], 'lazyLoadData': cnt}
-                            continue
-                        if (mmpos[0] == 2 and catid in breadcrumb[-1]) or (mmpos[0] == 1 and 'categories' in catid):
-                            o[lk['id']] = {'title': self._BeautifyText(lk['text']), 'lazyLoadURL': lk['href']}
-                cnt = ''
-            # Categories
-            elif 'collections' in cnt or 'containers' in cnt:
-                var = 'collection' if len(cnt.get('collections', [])) > 0 else 'container'
-                filtered_col = [x for x in cnt[var + 's'] if x[var + 'Type'].lower() not in ['chartscarousel', 'standardhero', 'textcontainer', 'superhero', 'tentpolehero']]
-                if len(filtered_col) > 1:
-                    for collection in filtered_col:
-                        if 'text' in collection or 'title' in collection:
-                            facet = True
-                            txt = collection.get('text', '').strip()
-                            if txt == '' and 'title' in collection:
-                                txt = collection['title'].strip()
-                            facetxt = collection.get('facet', {}).get('alternateText')
-                            facetxt = collection.get('facetText') if facetxt is None else facetxt
-                            entcues = collection.get('entitlementCues', {})
-                            isprime = collection.get('offerClassification', '') == 'PRIME' or entcues.get('offerType') in ['SVOD', 'TVOD']
-                            isincl = entcues.get('entitledCarousel', 'Entitled') == 'Entitled'
-                            if facetxt is None:
-                                facet = False
-                                facetxt = txt
-                            if isprime:
-                                facetxt = f'[COLOR {self._s.primecol}]{facetxt}[/COLOR]'
-                            if not isincl:
-                                facetxt = f'[COLOR {self._s.paycol}]{facetxt}[/COLOR]'
-                            txt = f"{facetxt}{' ' if isprime or isincl is False else ': '}{txt}" if facet else txt  # facetxt doesn't mark correctly / to colorful
-                            id = txt
-                            o[id] = {'title': self._BeautifyText(txt)}
-                            if 'seeMoreLink' in collection:
-                                o[id]['lazyLoadURL'] = collection['seeMoreLink']['url']
-                            elif 'paginationTargetId' in collection:
-                                q = ['{}={}'.format(k.replace('paginationServiceToken', 'serviceToken').replace('paginationStartIndex', 'startIndex'),
-                                                    ','.join(v) if isinstance(v, list) else quote_plus(str(v)))
-                                     for k, v in collection.items() if k in ['collectionType', 'paginationServiceToken', 'paginationTargetId', 'tags', 'paginationStartIndex']]
-                                q.append('pageId=live' if 'EpgGroup' in collection.get('containerType', '') else 'pageId=home')
-                                q.append('pageSize=20&pageType=home')
-                                q.append('isCleanSlateActive=1&isDiscoverActive=1&isLivePageActive=1&variant=desktopWindows&payloadScheme=default&actionScheme=default'
-                                         '&decorationScheme=web-decoration-asin-v4&featureScheme=web-features-v6&widgetScheme=web-explorecs-v11&dynamicFeatures=integration'
-                                         '&dynamicFeatures=CLIENT_DECORATION_ENABLE_DAAPI&dynamicFeatures=ENABLE_DRAPER_CONTENT&dynamicFeatures=HorizontalPagination'
-                                         '&dynamicFeatures=CleanSlate&dynamicFeatures=EpgContainerPagination&dynamicFeatures=ENABLE_GPCI&dynamicFeatures=SupportsImageTextLinkTextInStandardHero')
-                                if 'collectionType' not in q:
-                                    q.append('collectionType=Container')
-                                if var == 'collection':
-                                    q.append('facetType=' + collection['facet']['facetType'])
-                                o[id]['lazyLoadData'] = collection
-                                o[id]['lazyLoadData']['paginationTargetUrl'] = '/gp/video/api/paginateCollection?' + '&'.join(q)
-                            else:
-                                o[id]['lazyLoadData'] = collection
-                        elif 'items' in collection:
-                            # LiveTV
-                            for item in collection['items']:
-                                AddLiveTV(o, item)
-                elif len(filtered_col) == 1:
-                    cnt = filtered_col[0]
-            # MyStuff
-            wl_lib = 'legacy-' + breadcrumb[2] if ['root', 'Watchlist'] == breadcrumb[:2] and len(breadcrumb) > 2 and not breadcrumb[2].startswith('ms_') else ''
-            vo = ''
-            if ['root', 'Watchlist'] == breadcrumb:
-                if 'subNodes' in cnt:
-                    for f in cnt['subNodes']:
-                        id = f['id'].replace('pv-nav-my-stuff-', '').lower()
-                        if 'all' not in id:
-                            o[id] = {'title': f['label'], 'lazyLoadURL': f['url']}
-                elif 'viewOutput' in cnt:
-                    wl = return_item(cnt, 'viewOutput', 'features', 'view-filter')
-                    for f in wl['filters']:
-                        o[f['viewType']] = {'title': f['text'], 'lazyLoadURL': f['apiUrl' if 'apiUrl' in f else 'href']}
-                        if f.get('active', False):
-                            o[f['viewType']]['lazyLoadData'] = cnt
-                else:
-                    for f in cnt['content']['baseOutput']['containers']:
-                        o[f'ms_{len(o)}'] = {'title': f['text'], 'lazyLoadURL': f['seeMoreLink']['url']}
-            # MyStuff categories
-            elif len(wl_lib) > 0 and len(breadcrumb) == 3:
-                if 'viewOutput' in cnt:
-                    wl = return_item(cnt, 'viewOutput', 'features', wl_lib)
-                else:
-                    wl = {'filters': x['values'] for x in return_item(cnt, 'content', 'baseOutput', 'filters', 'items') if isinstance(x, dict) and 'OFFER_FILTER' in x['id']}
-                for f in wl.get('filters', []):
-                    id = f['id'].lower()
-                    url = f.get('apiUrl', f.get('href'))
-                    url = ('/' + id + '/').join(requestURL.rsplit('/', 1)) if url is None else url
-                    o[id] = {'title': f['text'], 'lazyLoadURL': url}
-                    if f.get('applied') or f.get('isCurrentlyApplied'):
-                        o[id]['lazyLoadData'] = cnt
-            else:
-                vo = cnt['results'] if 'results' in cnt else return_item(cnt, 'viewOutput', 'features', wl_lib, 'content')
-                vo = return_item(vo, 'content', 'baseOutput', 'containers')
-                if isinstance(vo, list):
-                    vo = vo[0]
-                items = vo.get('entities', []) + vo.get('items', []) + vo.get('content', {}).get('items', [])
-                for item in items:
-                    tile = return_value(item, 'image', 'alternateText')
-                    tile_cov = item.get('image', {})
-                    if isinstance(tile, dict):
-                        if item.get('widgetType', '').lower() == 'imagetextlink':
-                            tile = item.get('title', item.get('displayTitle', item.get('alternateText')))
-                            tile_cov = item.get('images', {})
-                        else:
-                            tile = None
-                    if 'heading' in item or 'title' in item or tile:
-                        try:
-                            iu = item['href'] if 'href' in item else item['link' if 'link' in item else 'title']['url']
-                        except:
-                            iu = None
-                        try:
-                            wl = 'watchlistAction' if 'watchlistAction' in item else 'watchlistButton'
-                            t = item[wl]['endpoint']['query']['titleType'].lower()
-                        except:
-                            t = ''
-                        if 'station' in item:
-                            AddLiveTV(o, item)
-                        elif tile and iu:
-                            id = f'tile_{len(o)}'
-                            o[id] = {'title': tile, 'lazyLoadURL': iu, 'metadata': {'artmeta': {'thumb': findKey('url', tile_cov)}}}
-                        elif ('liveInfo' in item) or ('event' == t):
-                            AddLiveEvent(o, item, iu)
-                        elif t not in ['season', 'show'] and 'season' not in item and 'show' not in item:
-                            bUpdatedVideoData |= ParseSinglePage(breadcrumb[-1], o, bCacheRefresh, url=iu)
-                        else:
-                            bUpdatedVideoData |= AddSeason(breadcrumb[-1], o, bCacheRefresh, iu)
-
-
-                # Single page
+            for requestURL in batch_urls:
+                o = obj
                 bSinglePage = False
-                if 'state' in cnt or 'widgets' in cnt:
-                    bSinglePage = True
-                    bUpdatedVideoData |= ParseSinglePage(breadcrumb[-1], o, bCacheRefresh, data=cnt, url=requestURL)
-                # Pagination
-                if ('pagination' in cnt) or (key_exists(cnt, 'viewOutput', 'features', wl_lib, 'content', 'seeMoreHref'))\
-                        or ('hasMoreItems' in cnt) or ('paginationTargetId' in vo):
-                    nextPage = None
-                    if 'viewOutput' in cnt:
-                        # Dynamic AJAX pagination
-                        seeMore = cnt['viewOutput']['features'][wl_lib]['content']
-                        if seeMore['nextPageStartIndex'] < seeMore['totalItems']:
-                            nextPage = seeMore['seeMoreHref']
-                    elif 'pagination' in cnt:
-                        if 'paginator' in cnt['pagination']:
-                            nextPage = next((x['href'] for x in cnt['pagination']['paginator'] if
-                                             (('type' in x) and ('NextPage' == x['type'])) or
-                                             (('*className*' in x) and ('atv.wps.PaginatorNext' == x['*className*'])) or
-                                             (('__type' in x) and ('PaginatorNext' in x['__type']))), None)
-                        elif 'queryParameters' in cnt['pagination']:
-                            q = cnt['pagination']['queryParameters']
-                            q = {k.replace('content', 'page') if k in ['contentId', 'contentType'] else k: v for k, v in q.items()}
-                            q.update({'isCleanSlateActive': '1', 'isDiscoverActive': '1', 'isLivePageActive': '1', 'variant': 'desktopWindows',
-                                      'payloadScheme': 'default'})
 
-                            if 'vpage' in decode_token(q['serviceToken']):
-                                nextPage = '/gp/video/api/getLandingPage?' + urlencode(q, doseq=True)
-                            else:
-                                q = {k.replace('targetId', 'paginationTargetId') if k in 'targetId' else k: v for k, v in q.items()}
-                                q.update({'collectionType': 'Container'} if 'collectionType' not in q else {})
-                                nextPage = '/gp/video/api/paginateCollection?' + urlencode(q, doseq=True)
-                    elif cnt.get('hasMoreItems', False) and 'startIndex=' in requestURL:
-                        idx = int(re.search(r'startIndex=(\d*)', requestURL).group(1))
-                        nextPage = requestURL.replace(f'startIndex={idx}', f'startIndex={idx + 20}')
-                    elif 'paginationTargetUrl' in vo:
-                        nextPage = vo['paginationTargetUrl']
-                    elif 'paginationTargetId' in vo:
-                        q = ['{}={}'.format(k.replace('paginationServiceToken', 'serviceToken').replace('paginationStartIndex', 'startIndex'),
-                                            ','.join(v) if isinstance(v, list) else quote_plus(str(v)))
-                             for k, v in vo.items() if k in ['collectionType', 'paginationServiceToken', 'paginationTargetId', 'tags', 'paginationStartIndex']]
-                        q.append('pageSize=20&pageType=browse&pageId=default&variant=desktopWindows&actionScheme=default&payloadScheme=default'
-                                 '&decorationScheme=web-search-decoration-tournaments-v2&featureScheme=web-search-v4&dynamicFeatures=HorizontalPagination&widgetScheme=web-explorecs-v11')
-                        if 'collectionType' not in q:
-                            q.append('collectionType=Container')
-                        nextPage = '/gp/video/api/paginateCollection?' + '&'.join(q)
+                # Load content
+                bCouldNotParse = False
+                try:
+                    cnt = None
 
-                    if nextPage:
-                        # Determine if we can auto page
-                        p = self._s.pagination
-                        bAutoPaginate = True
-                        preloadPages = 2 if (p['all'] or p['collections']) else 10
-                        # Always autoload episode list
-                        if bSinglePage:
-                            pass
-                        # Auto pagination if not disabled for Search and Watchlist
-                        elif 'search' == breadcrumb[0]:  # /search/*
-                            bAutoPaginate = not (p['all'] or p['search'])
-                        elif 'Watchlist' == breadcrumb[1]:  # /root/watchlist/*
-                            bAutoPaginate = not (p['all'] or p['watchlist'])
-                        # Always auto load category lists for pv, on tld load only 10 pages at most, then paginate if appropriate
-                        elif (2 < len(breadcrumb) and (p['all'] or p['collections'])) if self._g.UsePrimeVideo else pageNumber >= preloadPages:
-                            bAutoPaginate = False
+                    # Use cached data, if available
+                    if 'lazyLoadData' in o:
+                        cnt = o['lazyLoadData']
+                        del o['lazyLoadData']
 
-                        if bAutoPaginate:
-                            requestURLs.append(nextPage)
+                    # Load content from an external url
+                    if not cnt:
+                        urn = ExtractURN(requestURL)
+                        if (not bCacheRefresh) and urn and (urn in self._videodata['urn2gti']):
+                            # There are no API endpoints for movie/series pages, so we handle them in a separate function
+                            with self._dbLock:
+                                bUpdatedVideoData |= ParseSinglePage(breadcrumb[-1], o, bCacheRefresh, url=requestURL)
+                                if 'lazyLoadURL' in o:
+                                    if 'ref' not in o:
+                                        o['ref'] = o['lazyLoadURL']
+                                    del o['lazyLoadURL']
+                            continue
                         else:
-                            # Insert pagination folder
-                            o['nextPage'] = {'title': getString(30267), 'lazyLoadURL': nextPage, 'metadata': {'artmeta': {'thumb': self._g.NextIcon}}}
+                            cnt = prefetched_batch.get(requestURL) if requestURL in prefetched_batch else GrabJSON(requestURL)
+
+                    # Don't switch direct action for reference until we have content to show for it
+                    if cnt and ('lazyLoadURL' in o):
+                        if 'ref' not in o:
+                            o['ref'] = o['lazyLoadURL']
+                        del o['lazyLoadURL']
+                except:
+                    bCouldNotParse = True
+                if bCouldNotParse or (not cnt):
+                    self._g.dialog.notification(getString(30251), (requestURL or '')[:48], xbmcgui.NOTIFICATION_ERROR)
+                    Log(f'Unable to fetch the url: {requestURL}', Log.ERROR)
+                    continue
+
+                # Submenus
+                mmpos = [len(breadcrumb)-i for i, x in enumerate(breadcrumb) if 'mmlinks' in x]
+                if len(mmpos) > 0 and (mmpos[0] == 1 or (mmpos[0] == 2 and 'genres' in breadcrumb[-1])):
+                    catid = ''
+                    for link in cnt['lists']['mainMenuLinks']:
+                        for lk in link.get('links', []):
+                            if 'heading' in lk.get('features', ''):
+                                catid = lk['id']
+                                if mmpos[0] == 1 and 'genres' in catid:
+                                    o[lk['id']] = \
+                                        {'title': self._BeautifyText(lk['text']), 'lazyLoadURL': lk['href'], 'lazyLoadData': cnt}
+                                continue
+                            if (mmpos[0] == 2 and catid in breadcrumb[-1]) or (mmpos[0] == 1 and 'categories' in catid):
+                                o[lk['id']] = {'title': self._BeautifyText(lk['text']), 'lazyLoadURL': lk['href']}
+                    cnt = ''
+                # Categories
+                elif 'collections' in cnt or 'containers' in cnt:
+                    var = 'collection' if len(cnt.get('collections', [])) > 0 else 'container'
+                    filtered_col = [x for x in cnt.get(var + 's', []) if x[var + 'Type'].lower() not in ['chartscarousel', 'standardhero', 'textcontainer', 'superhero', 'tentpolehero']]
+                    if len(filtered_col) > 1:
+                        for collection in filtered_col:
+                            if 'text' in collection or 'title' in collection:
+                                facet = True
+                                txt = collection.get('text', '').strip()
+                                if txt == '' and 'title' in collection:
+                                    txt = collection['title'].strip()
+                                facetxt = collection.get('facet', {}).get('alternateText')
+                                facetxt = collection.get('facetText') if facetxt is None else facetxt
+                                entcues = collection.get('entitlementCues', {})
+                                isprime = collection.get('offerClassification', '') == 'PRIME' or entcues.get('offerType') in ['SVOD', 'TVOD']
+                                isincl = entcues.get('entitledCarousel', 'Entitled') == 'Entitled'
+                                if facetxt is None:
+                                    facet = False
+                                    facetxt = txt
+                                if isprime:
+                                    facetxt = f'[COLOR {self._s.primecol}]{facetxt}[/COLOR]'
+                                if not isincl:
+                                    facetxt = f'[COLOR {self._s.paycol}]{facetxt}[/COLOR]'
+                                txt = f"{facetxt}{' ' if isprime or isincl is False else ': '}{txt}" if facet else txt  # facetxt doesn't mark correctly / to colorful
+                                id = txt
+                                o[id] = {'title': self._BeautifyText(txt)}
+                                if 'seeMoreLink' in collection:
+                                    o[id]['lazyLoadURL'] = collection['seeMoreLink']['url']
+                                elif 'paginationTargetId' in collection:
+                                    q = ['{}={}'.format(k.replace('paginationServiceToken', 'serviceToken').replace('paginationStartIndex', 'startIndex'),
+                                                        ','.join(v) if isinstance(v, list) else quote_plus(str(v)))
+                                         for k, v in collection.items() if k in ['collectionType', 'paginationServiceToken', 'paginationTargetId', 'tags', 'paginationStartIndex']]
+                                    q.append('pageId=live' if 'EpgGroup' in collection.get('containerType', '') else 'pageId=home')
+                                    q.append('pageSize=20&pageType=home')
+                                    q.append('isCleanSlateActive=1&isDiscoverActive=1&isLivePageActive=1&variant=desktopWindows&payloadScheme=default&actionScheme=default'
+                                             '&decorationScheme=web-decoration-asin-v4&featureScheme=web-features-v6&widgetScheme=web-explorecs-v11&dynamicFeatures=integration'
+                                             '&dynamicFeatures=CLIENT_DECORATION_ENABLE_DAAPI&dynamicFeatures=ENABLE_DRAPER_CONTENT&dynamicFeatures=HorizontalPagination'
+                                             '&dynamicFeatures=CleanSlate&dynamicFeatures=EpgContainerPagination&dynamicFeatures=ENABLE_GPCI&dynamicFeatures=SupportsImageTextLinkTextInStandardHero')
+                                    if not any(x.startswith('collectionType=') for x in q):
+                                        q.append('collectionType=Container')
+                                    if var == 'collection':
+                                        q.append('facetType=' + collection['facet']['facetType'])
+                                    o[id]['lazyLoadData'] = collection
+                                    o[id]['lazyLoadData']['paginationTargetUrl'] = '/gp/video/api/paginateCollection?' + '&'.join(q)
+                                else:
+                                    o[id]['lazyLoadData'] = collection
+                            elif 'items' in collection:
+                                # LiveTV
+                                for item in collection['items']:
+                                    AddLiveTV(o, item)
+                    elif len(filtered_col) == 1:
+                        cnt = filtered_col[0]
+                # MyStuff
+                wl_lib = 'legacy-' + breadcrumb[2] if ['root', 'Watchlist'] == breadcrumb[:2] and len(breadcrumb) > 2 and not breadcrumb[2].startswith('ms_') else ''
+                vo = ''
+                if ['root', 'Watchlist'] == breadcrumb:
+                    if 'subNodes' in cnt:
+                        for f in cnt['subNodes']:
+                            id = f['id'].replace('pv-nav-my-stuff-', '').lower()
+                            if 'all' not in id:
+                                o[id] = {'title': f['label'], 'lazyLoadURL': f['url']}
+                    elif 'viewOutput' in cnt:
+                        wl = return_item(cnt, 'viewOutput', 'features', 'view-filter')
+                        for f in wl['filters']:
+                            o[f['viewType']] = {'title': f['text'], 'lazyLoadURL': f['apiUrl' if 'apiUrl' in f else 'href']}
+                            if f.get('active', False):
+                                o[f['viewType']]['lazyLoadData'] = cnt
+                    else:
+                        for f in cnt['content']['baseOutput']['containers']:
+                            o[f'ms_{len(o)}'] = {'title': f['text'], 'lazyLoadURL': f['seeMoreLink']['url']}
+                # MyStuff categories
+                elif len(wl_lib) > 0 and len(breadcrumb) == 3:
+                    if 'viewOutput' in cnt:
+                        wl = return_item(cnt, 'viewOutput', 'features', wl_lib)
+                    else:
+                        wl = {'filters': x['values'] for x in return_item(cnt, 'content', 'baseOutput', 'filters', 'items') if isinstance(x, dict) and 'OFFER_FILTER' in x['id']}
+                    for f in wl.get('filters', []):
+                        id = f['id'].lower()
+                        url = f.get('apiUrl', f.get('href'))
+                        url = ('/' + id + '/').join(requestURL.rsplit('/', 1)) if url is None else url
+                        o[id] = {'title': f['text'], 'lazyLoadURL': url}
+                        if f.get('applied') or f.get('isCurrentlyApplied'):
+                            o[id]['lazyLoadData'] = cnt
+                else:
+                    vo = cnt['results'] if 'results' in cnt else return_item(cnt, 'viewOutput', 'features', wl_lib, 'content')
+                    vo = return_item(vo, 'content', 'baseOutput', 'containers')
+                    if isinstance(vo, list):
+                        vo = vo[0] if vo else {}
+                    items = vo.get('entities', []) + vo.get('items', []) + vo.get('content', {}).get('items', [])
+
+                    # Stufe 1 (Paralleler Prefetch der Katalog-Elemente):
+                    # Sammle alle Ziel-URLs (Filme & Serien/Staffeln), die noch nicht im SQLite-Cache liegen,
+                    # und lade sie in einer parallelen Welle über GrabJSONParallel vorab.
+                    parsed_items = []
+                    urls_to_prefetch = []
+                    for item in items:
+                        tile = return_value(item, 'image', 'alternateText')
+                        tile_cov = item.get('image', {})
+                        if isinstance(tile, dict):
+                            if item.get('widgetType', '').lower() == 'imagetextlink':
+                                tile = item.get('title', item.get('displayTitle', item.get('alternateText')))
+                                tile_cov = item.get('images', {})
+                            else:
+                                tile = None
+                        if 'heading' in item or 'title' in item or tile:
+                            try:
+                                iu = item['href'] if 'href' in item else item['link' if 'link' in item else 'title']['url']
+                            except:
+                                iu = None
+                            try:
+                                wl = 'watchlistAction' if 'watchlistAction' in item else 'watchlistButton'
+                                t = item[wl]['endpoint']['query']['titleType'].lower()
+                            except:
+                                t = ''
+                            is_season_or_show = (t in ['season', 'show']) or ('season' in item) or ('show' in item)
+                            fetch_url = iu
+                            if iu and not ('station' in item or (tile and iu) or ('liveInfo' in item) or ('event' == t)):
+                                urn = ExtractURN(iu)
+                                if is_season_or_show:
+                                    fetch_url = iu + ('' if 'episodeListSize' in iu else ('&' if '?' in iu else '?') + 'episodeListSize=9999')
+                                if bCacheRefresh or (urn and urn not in self._videodata['urn2gti']):
+                                    urls_to_prefetch.append(fetch_url)
+                            parsed_items.append((item, tile, tile_cov, iu, fetch_url, t, is_season_or_show))
+
+                    prefetched_pages = GrabJSONParallel(urls_to_prefetch, max_workers=4) if urls_to_prefetch else {}
+                    pending_ancestors = []
+
+                    with self._dbLock:
+                        for item, tile, tile_cov, iu, fetch_url, t, is_season_or_show in parsed_items:
+                            if 'station' in item:
+                                AddLiveTV(o, item)
+                            elif tile and iu:
+                                id = f'tile_{len(o)}'
+                                o[id] = {'title': tile, 'lazyLoadURL': iu, 'metadata': {'artmeta': {'thumb': findKey('url', tile_cov)}}}
+                            elif ('liveInfo' in item) or ('event' == t):
+                                AddLiveEvent(o, item, iu)
+                            elif not is_season_or_show:
+                                bUpdatedVideoData |= ParseSinglePage(
+                                    breadcrumb[-1], o, bCacheRefresh,
+                                    data=prefetched_pages.get(fetch_url), url=iu
+                                )
+                            else:
+                                bUpdatedVideoData |= AddSeason(
+                                    breadcrumb[-1], o, bCacheRefresh, iu,
+                                    preloaded_data=prefetched_pages.get(fetch_url),
+                                    pending_ancestors=pending_ancestors
+                                )
+
+                    # Stufe 2 (Serien-Hierarchie & tvAncestors parallel auflösen):
+                    if pending_ancestors:
+                        ep_gtis = list(dict.fromkeys(pa[4] for pa in pending_ancestors if pa[4]))
+                        ancestor_map = {}
+                        if len(ep_gtis) == 1:
+                            ancestor_map[ep_gtis[0]] = _fetch_tv_ancestor_show(ep_gtis[0])
+                        elif len(ep_gtis) > 1:
+                            with ThreadPoolExecutor(max_workers=min(4, len(ep_gtis))) as executor:
+                                fut_map = {executor.submit(_fetch_tv_ancestor_show, ep): ep for ep in ep_gtis}
+                                for fut in as_completed(fut_map):
+                                    ep = fut_map[fut]
+                                    if self._g.monitor.abortRequested():
+                                        break
+                                    try:
+                                        ancestor_map[ep] = fut.result()
+                                    except Exception:
+                                        ancestor_map[ep] = None
+
+                        with self._dbLock:
+                            for oid_pa, o_pa, season_pa, seasonGTI_pa, ep_gti_pa in pending_ancestors:
+                                parent_cat = ancestor_map.get(ep_gti_pa)
+                                parent_id = None
+                                if parent_cat:
+                                    parent_id, upd = _apply_show_parent(seasonGTI_pa, parent_cat)
+                                    bUpdatedVideoData |= upd
+                                bSeasonOnly = (not parent_id) or (oid_pa == parent_id)
+                                target_o = o_pa
+                                if not bSeasonOnly:
+                                    if parent_id not in target_o:
+                                        target_o[parent_id] = deepcopy(self._videodata[parent_id])
+                                    else:
+                                        target_o[parent_id].update(deepcopy(self._videodata[parent_id]))
+                                    target_o = target_o[parent_id]
+                                for sid in season_pa:
+                                    target_o[sid] = season_pa[sid]
+
+
+                    # Single page
+                    if 'state' in cnt or 'widgets' in cnt:
+                        bSinglePage = True
+                        with self._dbLock:
+                            bUpdatedVideoData |= ParseSinglePage(breadcrumb[-1], o, bCacheRefresh, data=cnt, url=requestURL)
+                    # Pagination
+                    has_vo_pagination = key_exists(cnt, 'viewOutput', 'features', wl_lib, 'content', 'seeMoreHref')
+                    if ('pagination' in cnt) or has_vo_pagination \
+                            or ('hasMoreItems' in cnt) or ('paginationTargetId' in vo):
+                        nextPage = None
+                        if has_vo_pagination:
+                            # Dynamic AJAX pagination
+                            seeMore = cnt['viewOutput']['features'][wl_lib]['content']
+                            if seeMore['nextPageStartIndex'] < seeMore['totalItems']:
+                                nextPage = seeMore['seeMoreHref']
+                        elif 'pagination' in cnt:
+                            if 'paginator' in cnt['pagination']:
+                                nextPage = next((x['href'] for x in cnt['pagination']['paginator'] if
+                                                 (('type' in x) and ('NextPage' == x['type'])) or
+                                                 (('*className*' in x) and ('atv.wps.PaginatorNext' == x['*className*'])) or
+                                                 (('__type' in x) and ('PaginatorNext' in x['__type']))), None)
+                            elif 'queryParameters' in cnt['pagination']:
+                                q = cnt['pagination']['queryParameters']
+                                q = {k.replace('content', 'page') if k in ['contentId', 'contentType'] else k: v for k, v in q.items()}
+                                q.update({'isCleanSlateActive': '1', 'isDiscoverActive': '1', 'isLivePageActive': '1', 'variant': 'desktopWindows',
+                                          'payloadScheme': 'default'})
+
+                                if 'vpage' in decode_token(q['serviceToken']):
+                                    nextPage = '/gp/video/api/getLandingPage?' + urlencode(q, doseq=True)
+                                else:
+                                    q = {k.replace('targetId', 'paginationTargetId') if k in 'targetId' else k: v for k, v in q.items()}
+                                    q.update({'collectionType': 'Container'} if 'collectionType' not in q else {})
+                                    nextPage = '/gp/video/api/paginateCollection?' + urlencode(q, doseq=True)
+                        elif cnt.get('hasMoreItems', False) and requestURL and 'startIndex=' in requestURL:
+                            idx = int(re.search(r'startIndex=(\d*)', requestURL).group(1))
+                            nextPage = requestURL.replace(f'startIndex={idx}', f'startIndex={idx + 20}')
+                        elif 'paginationTargetUrl' in vo:
+                            nextPage = vo['paginationTargetUrl']
+                        elif 'paginationTargetId' in vo:
+                            q = ['{}={}'.format(k.replace('paginationServiceToken', 'serviceToken').replace('paginationStartIndex', 'startIndex'),
+                                                ','.join(v) if isinstance(v, list) else quote_plus(str(v)))
+                                 for k, v in vo.items() if k in ['collectionType', 'paginationServiceToken', 'paginationTargetId', 'tags', 'paginationStartIndex']]
+                            q.append('pageSize=20&pageType=browse&pageId=default&variant=desktopWindows&actionScheme=default&payloadScheme=default'
+                                     '&decorationScheme=web-search-decoration-tournaments-v2&featureScheme=web-search-v4&dynamicFeatures=HorizontalPagination&widgetScheme=web-explorecs-v11')
+                            if not any(x.startswith('collectionType=') for x in q):
+                                q.append('collectionType=Container')
+                            nextPage = '/gp/video/api/paginateCollection?' + '&'.join(q)
+
+                        if nextPage:
+                            # Determine if we can auto page
+                            p = self._s.pagination
+                            bAutoPaginate = True
+                            preloadPages = 2 if (p['all'] or p['collections']) else 10
+                            # Always autoload episode list
+                            if bSinglePage:
+                                pass
+                            # Auto pagination if not disabled for Search and Watchlist
+                            elif 'search' == breadcrumb[0]:  # /search/*
+                                bAutoPaginate = not (p['all'] or p['search'])
+                            elif 'Watchlist' == breadcrumb[1]:  # /root/watchlist/*
+                                bAutoPaginate = not (p['all'] or p['watchlist'])
+                            # Always auto load category lists for pv, on tld load only 10 pages at most, then paginate if appropriate
+                            elif (2 < len(breadcrumb) and (p['all'] or p['collections'])) if self._g.UsePrimeVideo else pageNumber >= preloadPages:
+                                bAutoPaginate = False
+
+                            if bAutoPaginate:
+                                requestURLs.append(nextPage)
+                            elif 'nextPage' not in o:
+                                # Insert pagination folder
+                                o['nextPage'] = {'title': getString(30267), 'lazyLoadURL': nextPage, 'metadata': {'artmeta': {'thumb': self._g.NextIcon}}}
+
+                if not bSinglePage:
+                    pageNumber += 1
+                pagesSinceFlush += 1
 
             # Notify new page
             if 0 < len(requestURLs):
-                if (0 == (pageNumber % 5)) and bUpdatedVideoData:
+                if (pagesSinceFlush >= 5) and bUpdatedVideoData:
                     self._Flush(bFlushCacheData=False, bFlushVideoData=True)
                     bUpdatedVideoData = False
-                pageNumber += 1
+                    pagesSinceFlush = 0
                 NotifyUser(getString(30252).format(pageNumber))
 
         # Flush catalog and data
