@@ -28,46 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261221154147 +0000" stop="20261221161025 +0000" channel="Red Bull TV.en"><title>BIKE: Shapes in the City – A BMX Surrealist Project</title>
-<desc>Meet South African rider Murray Loubser and get a look at the team that brought this project to life.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOCNER54NMMDFJ92JZX5.jpeg/a:p/im/MI202007060624_Artwork_2_3_SI202106070133.jpeg"/>
-<episode-num system="original-air-date">2026-11-24 03:16:49</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221161025 +0000" stop="20261221163419 +0000" channel="Red Bull TV.en"><title>BIKE: Rob Warner’s Wild Rides – One Unique Adventure</title>
-<desc>Rob Warner travels to Ecuador with rising mountain biking star Finn Iles to take on the Cotopaxi in the Andes.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOJRJW9EHVQN16U0W1X9.jpeg/a:p/im/MI201901160110_Artwork_2_3_SI202107070221.jpeg"/>
-<episode-num system="original-air-date">2026-11-24 01:29:05</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221163419 +0000" stop="20261221165857 +0000" channel="Red Bull TV.en"><title>BIKE: Rob Warner’s Wild Rides – One Unique Adventure</title>
-<desc>Rob Warner and downhill pro Olly Wilkins ride around the world's tallest mountain range.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOYAWVTSS3RQ84HJVWRN.jpeg/a:p/im/MI201901160111_Artwork_2_3_SI202107070221.jpeg"/>
-<episode-num system="original-air-date">2026-11-24 04:10:14</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221165857 +0000" stop="20261221174915 +0000" channel="Red Bull TV.en"><title>BIKE: A Biker's Ballad – A Must-see for Every Rider</title>
-<desc>Over 7 years, 14 riders honour the birthplace of mountain biking, Crested Butte, to show the sport’s journey.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO6M2C9WNZEGLKS7A666.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ABikersBallad_portrait.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 16:58:57</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221174915 +0000" stop="20261221191054 +0000" channel="Red Bull TV.en"><title>GAMING: T1 Rose Together – A Victory Reclaimed</title>
-<desc>Follow a legendary Korean LoL esports team on an emotional journey from a crushing loss to a glorious victory.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOE7BBFHSL4LX92WHSVU.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 17:49:15</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221191054 +0000" stop="20261221202403 +0000" channel="Red Bull TV.en"><title>GAMING: The King of Tekken: Arslan Ash – Ascent to Win</title>
-<desc>In a story of discipline and belief, see how Arslan Ash became the world’s best Tekken player and a legend.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0GQWFGMQU85CZR9H52.jpeg/a:p/im/MI202512050460_Artwork_2_3_SI202001060146.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 19:10:54</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221202403 +0000" stop="20261221211831 +0000" channel="Red Bull TV.en"><title>GAMING: DRX The Rise – Underdogs to Legends</title>
-<desc>Will DRX make it beyond the Play-In stage of the 2022 LoL World Championship and defy the odds?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0A1D0BZ0DRNVADZA5P.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 20:24:03</episode-num>
-<date>2026</date></programme>
-  <programme start="20261221211831 +0000" stop="20261221214437 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
-<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
-<date>2026</date></programme>
   <programme start="20261221214437 +0000" stop="20261221232246 +0000" channel="Red Bull TV.en"><title>CLIMBING: Fine Lines – Life Lessons From Adventurers</title>
 <desc>Take an introspective journey on the lessons life has taught 20 legends why risk is so vital to their lives.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOAP1SA8RI2TUD4ST1EW.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/FineLines_portrait.jpg"/>
@@ -258,6 +218,46 @@
 <icon src="https://img.liiift.io/v1/DAM/FOJRJW9EHVQN16U0W1X9.jpeg/a:p/im/MI201901160110_Artwork_2_3_SI202107070221.jpeg"/>
 <episode-num system="original-air-date">2026-11-24 01:29:05</episode-num>
 <date>2026</date></programme>
+  <programme start="20261222134202 +0000" stop="20261222140640 +0000" channel="Red Bull TV.en"><title>BIKE: Rob Warner’s Wild Rides – One Unique Adventure</title>
+<desc>Rob Warner and downhill pro Olly Wilkins ride around the world's tallest mountain range.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOYAWVTSS3RQ84HJVWRN.jpeg/a:p/im/MI201901160111_Artwork_2_3_SI202107070221.jpeg"/>
+<episode-num system="original-air-date">2026-11-24 04:10:14</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222140640 +0000" stop="20261222145658 +0000" channel="Red Bull TV.en"><title>BIKE: A Biker's Ballad – A Must-see for Every Rider</title>
+<desc>Over 7 years, 14 riders honour the birthplace of mountain biking, Crested Butte, to show the sport’s journey.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO6M2C9WNZEGLKS7A666.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ABikersBallad_portrait.jpeg"/>
+<episode-num system="original-air-date">2026-12-21 16:58:57</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222145658 +0000" stop="20261222161838 +0000" channel="Red Bull TV.en"><title>GAMING: T1 Rose Together – A Victory Reclaimed</title>
+<desc>Follow a legendary Korean LoL esports team on an emotional journey from a crushing loss to a glorious victory.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOE7BBFHSL4LX92WHSVU.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
+<episode-num system="original-air-date">2026-12-21 17:49:15</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222161838 +0000" stop="20261222173146 +0000" channel="Red Bull TV.en"><title>GAMING: The King of Tekken: Arslan Ash – Ascent to Win</title>
+<desc>In a story of discipline and belief, see how Arslan Ash became the world’s best Tekken player and a legend.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0GQWFGMQU85CZR9H52.jpeg/a:p/im/MI202512050460_Artwork_2_3_SI202001060146.jpeg"/>
+<episode-num system="original-air-date">2026-12-21 19:10:54</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222173146 +0000" stop="20261222182614 +0000" channel="Red Bull TV.en"><title>GAMING: DRX The Rise – Underdogs to Legends</title>
+<desc>Will DRX make it beyond the Play-In stage of the 2022 LoL World Championship and defy the odds?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0A1D0BZ0DRNVADZA5P.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
+<episode-num system="original-air-date">2026-12-21 20:24:03</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222182614 +0000" stop="20261222185220 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
+<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
+<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222185220 +0000" stop="20261222203030 +0000" channel="Red Bull TV.en"><title>CLIMBING: Fine Lines – Life Lessons From Adventurers</title>
+<desc>Take an introspective journey on the lessons life has taught 20 legends why risk is so vital to their lives.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOAP1SA8RI2TUD4ST1EW.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/FineLines_portrait.jpg"/>
+<episode-num system="original-air-date">2026-11-10 12:45:39</episode-num>
+<date>2026</date></programme>
+  <programme start="20261222203030 +0000" stop="20261222205617 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>Alex Honnold knows the ropes and is pushing for perfection, but Tommy Caldwell is new to speed climbing.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOUXI8DWEEJZA1A79AY2.jpeg/a:p/im/MI202006040234_Artwork_2_3_SI202006230079.jpeg"/>
+<episode-num system="original-air-date">2026-12-21 23:22:46</episode-num>
+<date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
   </channel>
@@ -277,11 +277,6 @@
     <display-name>RTL Zwee</display-name>
     <icon src="https://iptv-epg.org/images/oHSmItP6WtPBct623O8G2WwY1UUKinaauYHEqQcVkJSEsQDupbBGhIXVqycpGDDKb6tbS71i4meL--qsxVwayBEazAz7nFhF2bF3ODnkZwi2DIDY"/>
   </channel>
-  <programme start="20261221010000 +0000" stop="20261221060000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
-    <date>2026</date>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <title lang="en">RTL Radio Web TV</title>
-  </programme>
   <programme start="20261221060000 +0000" stop="20261221070000 +0000" channel="RTL.Zwee.lu"><category lang="en">Info</category>
     <date>2026</date>
     <desc lang="en">RTL Radio Web TV.</desc>
