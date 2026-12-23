@@ -28,46 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261223105453 +0000" stop="20261223114511 +0000" channel="Red Bull TV.en"><title>BIKE: A Biker's Ballad – A Must-see for Every Rider</title>
-<desc>Over 7 years, 14 riders honour the birthplace of mountain biking, Crested Butte, to show the sport’s journey.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO6M2C9WNZEGLKS7A666.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ABikersBallad_portrait.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 16:58:57</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223114511 +0000" stop="20261223130651 +0000" channel="Red Bull TV.en"><title>GAMING: T1 Rose Together – A Victory Reclaimed</title>
-<desc>Follow a legendary Korean LoL esports team on an emotional journey from a crushing loss to a glorious victory.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOE7BBFHSL4LX92WHSVU.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 17:49:15</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223130651 +0000" stop="20261223141959 +0000" channel="Red Bull TV.en"><title>GAMING: The King of Tekken: Arslan Ash – Ascent to Win</title>
-<desc>In a story of discipline and belief, see how Arslan Ash became the world’s best Tekken player and a legend.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0GQWFGMQU85CZR9H52.jpeg/a:p/im/MI202512050460_Artwork_2_3_SI202001060146.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 19:10:54</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223141959 +0000" stop="20261223151427 +0000" channel="Red Bull TV.en"><title>GAMING: DRX The Rise – Underdogs to Legends</title>
-<desc>Will DRX make it beyond the Play-In stage of the 2022 LoL World Championship and defy the odds?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0A1D0BZ0DRNVADZA5P.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 20:24:03</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223151427 +0000" stop="20261223154033 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
-<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223154033 +0000" stop="20261223171843 +0000" channel="Red Bull TV.en"><title>CLIMBING: Fine Lines – Life Lessons From Adventurers</title>
-<desc>Take an introspective journey on the lessons life has taught 20 legends why risk is so vital to their lives.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOAP1SA8RI2TUD4ST1EW.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/FineLines_portrait.jpg"/>
-<episode-num system="original-air-date">2026-11-10 12:45:39</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223171843 +0000" stop="20261223174430 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>Alex Honnold knows the ropes and is pushing for perfection, but Tommy Caldwell is new to speed climbing.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOUXI8DWEEJZA1A79AY2.jpeg/a:p/im/MI202006040234_Artwork_2_3_SI202006230079.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 23:22:46</episode-num>
-<date>2026</date></programme>
-  <programme start="20261223174430 +0000" stop="20261223180138 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>The climbing stars team faces fears as they climb solo, proving the toughest routes test mind as well as body.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO804IR3N2KCMCLDAUXH.png/a:p/im:i:f_jpg/Reel%20Rock_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 18:37:06</episode-num>
-<date>2026</date></programme>
   <programme start="20261223180138 +0000" stop="20261223182738 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
 <desc>Busta Rhymes and top dancers reveal how breaking grew from Bronx streets to global stages.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOSYFQC4BV1EDANKLS7Y.jpeg/a:p/im/MI202112130412_SeriesPackshot_2_3_SI202310180234.jpeg"/>
@@ -267,6 +227,56 @@
 <desc>Follow a legendary Korean LoL esports team on an emotional journey from a crushing loss to a glorious victory.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOE7BBFHSL4LX92WHSVU.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
 <episode-num system="original-air-date">2026-12-21 17:49:15</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224100436 +0000" stop="20261224111745 +0000" channel="Red Bull TV.en"><title>GAMING: The King of Tekken: Arslan Ash – Ascent to Win</title>
+<desc>In a story of discipline and belief, see how Arslan Ash became the world’s best Tekken player and a legend.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0GQWFGMQU85CZR9H52.jpeg/a:p/im/MI202512050460_Artwork_2_3_SI202001060146.jpeg"/>
+<episode-num system="original-air-date">2026-12-21 19:10:54</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224111745 +0000" stop="20261224121212 +0000" channel="Red Bull TV.en"><title>GAMING: DRX The Rise – Underdogs to Legends</title>
+<desc>Will DRX make it beyond the Play-In stage of the 2022 LoL World Championship and defy the odds?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0A1D0BZ0DRNVADZA5P.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
+<episode-num system="original-air-date">2026-12-21 20:24:03</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224121212 +0000" stop="20261224123818 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
+<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
+<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224123818 +0000" stop="20261224141628 +0000" channel="Red Bull TV.en"><title>CLIMBING: Fine Lines – Life Lessons From Adventurers</title>
+<desc>Take an introspective journey on the lessons life has taught 20 legends why risk is so vital to their lives.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOAP1SA8RI2TUD4ST1EW.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/FineLines_portrait.jpg"/>
+<episode-num system="original-air-date">2026-11-10 12:45:39</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224141628 +0000" stop="20261224144216 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>Alex Honnold knows the ropes and is pushing for perfection, but Tommy Caldwell is new to speed climbing.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOUXI8DWEEJZA1A79AY2.jpeg/a:p/im/MI202006040234_Artwork_2_3_SI202006230079.jpeg"/>
+<episode-num system="original-air-date">2026-12-21 23:22:46</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224144216 +0000" stop="20261224145923 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
+<desc>The climbing stars team faces fears as they climb solo, proving the toughest routes test mind as well as body.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO804IR3N2KCMCLDAUXH.png/a:p/im:i:f_jpg/Reel%20Rock_Portrait_Art%20Work.jpg"/>
+<episode-num system="original-air-date">2026-11-16 18:37:06</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224145923 +0000" stop="20261224152523 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
+<desc>Busta Rhymes and top dancers reveal how breaking grew from Bronx streets to global stages.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOSYFQC4BV1EDANKLS7Y.jpeg/a:p/im/MI202112130412_SeriesPackshot_2_3_SI202310180234.jpeg"/>
+<episode-num system="original-air-date">2026-12-22 00:05:41</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224152523 +0000" stop="20261224155123 +0000" channel="Red Bull TV.en"><title>ACTION: For Reals – Legendary Red Bull Moments</title>
+<desc>Red Bull athletes go freerunning in an airport, build a skatepark in the forest and ice climb Niagra Falls.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOE3FG78ESWUY5G0CQZ8.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202309070625_Artwork_2_3_SI202105050100.jpeg"/>
+<episode-num system="original-air-date">2026-11-23 19:36:27</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224155123 +0000" stop="20261224161759 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
+<desc>Explore the evolution of kiteboarding and see how events like Red Bull King of the Air push its progression.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOKQFKA73PEZEJ9Z4DMU.jpeg/a:p/im/MI202112070182_SeriesPackshot_2_3_SI202310180234.jpeg"/>
+<episode-num system="original-air-date">2026-11-23 14:21:29</episode-num>
+<date>2026</date></programme>
+  <programme start="20261224161759 +0000" stop="20261224164359 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
+<desc>Tony Hawk and influential figures like Jason Paul and Pasha Petkuns tell the story of competitive freerunning.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO3FAG1HQUZ741L07IW2.jpeg/a:p/im/MI202103100215_SeriesPackshot_2_3_SI202310180234.jpeg"/>
+<episode-num system="original-air-date">2026-11-23 14:47:29</episode-num>
 <date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
