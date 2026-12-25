@@ -28,81 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261225060000 +0000" stop="20261225072139 +0000" channel="Red Bull TV.en"><title>GAMING: T1 Rose Together – A Victory Reclaimed</title>
-<desc>Follow a legendary Korean LoL esports team on an emotional journey from a crushing loss to a glorious victory.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOE7BBFHSL4LX92WHSVU.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 17:49:15</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225072139 +0000" stop="20261225083448 +0000" channel="Red Bull TV.en"><title>GAMING: The King of Tekken: Arslan Ash – Ascent to Win</title>
-<desc>In a story of discipline and belief, see how Arslan Ash became the world’s best Tekken player and a legend.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0GQWFGMQU85CZR9H52.jpeg/a:p/im/MI202512050460_Artwork_2_3_SI202001060146.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 19:10:54</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225083448 +0000" stop="20261225092915 +0000" channel="Red Bull TV.en"><title>GAMING: DRX The Rise – Underdogs to Legends</title>
-<desc>Will DRX make it beyond the Play-In stage of the 2022 LoL World Championship and defy the odds?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO0A1D0BZ0DRNVADZA5P.png/a:p/im:i:f_jpg/Artwork%3AVertical%3A2.3.jpg"/>
-<episode-num system="original-air-date">2026-12-21 20:24:03</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225092915 +0000" stop="20261225095521 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Climbing</title>
-<desc>Join Sasha DiGiulian as she takes you on an expedition around the globe with some of the world's top climbers.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONGHPHDM9HCRW5IYNSE.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI201709200202_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 17:54:42</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225095521 +0000" stop="20261225113331 +0000" channel="Red Bull TV.en"><title>CLIMBING: Fine Lines – Life Lessons From Adventurers</title>
-<desc>Take an introspective journey on the lessons life has taught 20 legends why risk is so vital to their lives.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOAP1SA8RI2TUD4ST1EW.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/FineLines_portrait.jpg"/>
-<episode-num system="original-air-date">2026-11-10 12:45:39</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225113331 +0000" stop="20261225115919 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>Alex Honnold knows the ropes and is pushing for perfection, but Tommy Caldwell is new to speed climbing.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOUXI8DWEEJZA1A79AY2.jpeg/a:p/im/MI202006040234_Artwork_2_3_SI202006230079.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 23:22:46</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225115919 +0000" stop="20261225121626 +0000" channel="Red Bull TV.en"><title>CLIMBING: Reel Rock – Pure Thrills and Defying Limits</title>
-<desc>The climbing stars team faces fears as they climb solo, proving the toughest routes test mind as well as body.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO804IR3N2KCMCLDAUXH.png/a:p/im:i:f_jpg/Reel%20Rock_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-16 18:37:06</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225121626 +0000" stop="20261225124226 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Busta Rhymes and top dancers reveal how breaking grew from Bronx streets to global stages.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOSYFQC4BV1EDANKLS7Y.jpeg/a:p/im/MI202112130412_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-12-22 00:05:41</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225124226 +0000" stop="20261225130826 +0000" channel="Red Bull TV.en"><title>ACTION: For Reals – Legendary Red Bull Moments</title>
-<desc>Red Bull athletes go freerunning in an airport, build a skatepark in the forest and ice climb Niagra Falls.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOE3FG78ESWUY5G0CQZ8.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202309070625_Artwork_2_3_SI202105050100.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 19:36:27</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225130826 +0000" stop="20261225133502 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Explore the evolution of kiteboarding and see how events like Red Bull King of the Air push its progression.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOKQFKA73PEZEJ9Z4DMU.jpeg/a:p/im/MI202112070182_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 14:21:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225133502 +0000" stop="20261225140102 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Tony Hawk and influential figures like Jason Paul and Pasha Petkuns tell the story of competitive freerunning.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO3FAG1HQUZ741L07IW2.jpeg/a:p/im/MI202103100215_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 14:47:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225140102 +0000" stop="20261225142702 +0000" channel="Red Bull TV.en"><title>ACTION: Pushing Progression – Innovating Extreme Sports</title>
-<desc>Three athletes from three different backgrounds use freestyle football to showcase their athleticism.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOH0WN55GC8JQLR84TGM.jpeg/a:p/im/MI202012020377_SeriesPackshot_2_3_SI202310180234.jpeg"/>
-<episode-num system="original-air-date">2026-11-23 13:29:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225142702 +0000" stop="20261225145338 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Sports Events – Top Global Contests</title>
-<desc>Talented drifters race at Red Bull Drift Shifters, showing expert skill and speed around every sharp corner.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOAL77MQXDWI8JFK1CGU.jpeg/a:p/im/MI201707310011_Artwork_2_3_SI201808190370.jpeg"/>
-<episode-num system="original-air-date">2026-12-22 02:16:17</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225145338 +0000" stop="20261225151413 +0000" channel="Red Bull TV.en"><title>SURF: Life of Kai – Becoming the Ultimate Waterman</title>
-<desc>Surfer Kai heads to a Nazaré swell, but ends up fighting for his life after his biggest wipeout ever.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOZQ1T69VXNNG9PVAKKP.jpeg/a:p/im/MI202105130260_Artwork_2_3_SI202011170503.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 06:00:00</episode-num>
-<date>2026</date></programme>
-  <programme start="20261225151413 +0000" stop="20261225153156 +0000" channel="Red Bull TV.en"><title>SURF: Life of Kai – Becoming the Ultimate Waterman</title>
-<desc>Jaws lights up and Kai looks to redeem himself after a tough loss in the Big Wave event there the year before.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOLN4CCE90I9G8CMU9TQ.jpeg/a:p/im/MI202105130264_Artwork_2_3_LifeOfKai.jpeg"/>
-<episode-num system="original-air-date">2026-12-21 06:20:34</episode-num>
-<date>2026</date></programme>
   <programme start="20261225153156 +0000" stop="20261225154858 +0000" channel="Red Bull TV.en"><title>SURF: Life of Kai – Becoming the Ultimate Waterman</title>
 <desc>Kai, Ridge and Ian Walsh fly to Mavericks in California for what's being hailed as the swell of the decade.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOSBZZYEHCKTRG10NR67.jpeg/a:p/im/MI202105130258_Artwork_2_3_SI202012170235.jpeg"/>
@@ -262,6 +187,126 @@
 <desc>There are times in history that change the face of sport, and for surfing that time is now.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FO8IP7SSV78LPV586RWX.jpeg/a:p/im/MI202602271705_Artwork_2_3_SI202604290504.jpeg"/>
 <episode-num system="original-air-date">2026-12-26 03:18:06</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226040326 +0000" stop="20261226042937 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Hardline 2026 Canada – Highlights</title>
+<desc>Best moments from the first Red Bull Hardline Canada, where riders conquered the most extreme downhill race.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOIJGC1YDCFZIECDS9Y9.jpeg/a:p/im/MI202601211210_Artwork_2_3_SI202602043649.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 04:03:26</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226042937 +0000" stop="20261226045517 +0000" channel="Red Bull TV.en"><title>CLIMBING: Pro Climbing League 2026 London – Highlights</title>
+<desc>Watch highlights from the world's best climbers at the all-new professional head-to-head climbing competition.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO3QXBI3SN6XAPUD2M6Z.jpeg/a:p/im/MI202602050534_Artwork_2_3_SI202603010009.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 04:29:37</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226045517 +0000" stop="20261226051208 +0000" channel="Red Bull TV.en"><title>SKATE: Fastest Speed on a Skateboard – World Record</title>
+<desc>Watch downhill skateboarding champion Diego Poncelet break the record for the fastest speed on a skateboard.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO47T1N6IKNNQ7PMBP6W.jpeg/a:p/im/MI202603190318_Artwork_2_3_SI202610130658.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 06:56:44</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226051208 +0000" stop="20261226052839 +0000" channel="Red Bull TV.en"><title>ACTION: Ultimate Winter Race – Fastest Vehicle on Ice</title>
+<desc>The world’s fastest vehicles hit the ice! With their iconic drivers and cold-weather mods, which will win?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOM372JQ42U25KSRPG5I.jpeg/a:p/im/MI202607311203_Artwork_2_3_SI202611120300.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:12:08</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226052839 +0000" stop="20261226054411 +0000" channel="Red Bull TV.en"><title>SNOW: Red Bull Heavy Metal 2026 Boston – Highlights</title>
+<desc>Boston hosts to a street snowboarding contest, where elite riders tackle three zones filled with custom rails.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0PT54XJNAW93N7N4XY.jpeg/a:p/im/MI202602110717_Artwork_2_3_SI202602220016.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:28:39</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226054411 +0000" stop="20261226060000 +0000" channel="Red Bull TV.en"><title>ACTION: Can Bikers Beat an Impossible Obstacle Course?</title>
+<desc>Danny MacAskill and Kriss Kyle take on an obstacle course that seems almost impossible to conquer.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO8JA4KURL72XS2D7MLR.jpeg/a:p/im/MI202608200298_Artwork_2_3_SI202607290235.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:44:11</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226060000 +0000" stop="20261226062606 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Stuttgart Cerro Abajo 2026 – Highlights</title>
+<desc>Watch top urban downhill MTB riders in Stuttgart battle for the 2026 Red Bull Cerro Abajo crown.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO2ZMFVA36MJIE250MX3.jpeg/a:p/im/MI202511270396_Artwork_2_3_SI202609080604.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 06:00:00</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226062606 +0000" stop="20261226065644 +0000" channel="Red Bull TV.en"><title>FOOTBALL: Pro Footballers vs 100 Ball Challenge</title>
+<desc>Jürgen Klopp pushes football stars to their limits in a series of precision challenges, can they complete it?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOXX0U41MIY9W3K5FVXI.jpeg/a:p/im/MI202606080521_Artwork_2_3_UltimateFootballChallenge.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 06:26:06</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226065644 +0000" stop="20261226071335 +0000" channel="Red Bull TV.en"><title>SKATE: Fastest Speed on a Skateboard – World Record</title>
+<desc>Watch downhill skateboarding champion Diego Poncelet break the record for the fastest speed on a skateboard.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO47T1N6IKNNQ7PMBP6W.jpeg/a:p/im/MI202603190318_Artwork_2_3_SI202610130658.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 06:56:44</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226071335 +0000" stop="20261226074838 +0000" channel="Red Bull TV.en"><title>BIKE: 25 Years of Red Bull Rampage Winning Runs</title>
+<desc>Every winning run from 2001 to 2025 at Red Bull Rampage. What it took to win back then, and what it takes now.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOC6Y66FVTVLI3JJBY6T.jpeg/a:p/im/MI202610220397_Artwork_2_3_SI202410130060.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 07:13:35</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226074838 +0000" stop="20261226081450 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Hardline 2026 Canada – Highlights</title>
+<desc>Best moments from the first Red Bull Hardline Canada, where riders conquered the most extreme downhill race.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOIJGC1YDCFZIECDS9Y9.jpeg/a:p/im/MI202601211210_Artwork_2_3_SI202602043649.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 04:03:26</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226081450 +0000" stop="20261226083022 +0000" channel="Red Bull TV.en"><title>SNOW: Red Bull Heavy Metal 2026 Boston – Highlights</title>
+<desc>Boston hosts to a street snowboarding contest, where elite riders tackle three zones filled with custom rails.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO0PT54XJNAW93N7N4XY.jpeg/a:p/im/MI202602110717_Artwork_2_3_SI202602220016.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:28:39</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226083022 +0000" stop="20261226085601 +0000" channel="Red Bull TV.en"><title>CLIMBING: Pro Climbing League 2026 London – Highlights</title>
+<desc>Watch highlights from the world's best climbers at the all-new professional head-to-head climbing competition.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO3QXBI3SN6XAPUD2M6Z.jpeg/a:p/im/MI202602050534_Artwork_2_3_SI202603010009.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 04:29:37</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226085601 +0000" stop="20261226094805 +0000" channel="Red Bull TV.en"><title>RED BULL CLIFF DIVING: Season Recap 2026</title>
+<desc>The athletes share their rivalries and mindsets behind a battle for the crown that goes down to the last dive.</desc>
+<icon src="https://srs.redbull.com/pms/epg/thumbnails/default.jpg"/>
+<episode-num system="original-air-date">2026-12-26 08:56:01</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226094805 +0000" stop="20261226101149 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: F1 Drivers Race Oldest to Newest Race Cars</title>
+<desc>Watch F1 drivers Max Verstappen and Arvid Lindblad go into battle in Ford race cars from the past to today.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOMHRXZVB7BWFALKCI9T.jpeg/a:p/im/MI202601070172_Artwork_2_3_SI202601140032.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 09:48:05</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226101149 +0000" stop="20261226111803 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Top 100 Craziest Drift Masters Moments</title>
+<desc>From door-to-door tandem drifting to close calls and crashes, this compilation is very best of Drift Masters.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOLQ44LQ67B6EWJZ61NR.jpeg/a:p/im/MI202608130485_Artwork_2_3_SI202607250426.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 10:11:49</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226111803 +0000" stop="20261226113826 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Max Verstappen vs 100 Amateur Kart Racers</title>
+<desc>How many laps will F1 World Champion Max Verstappen need to hunt down 100 amateur kart racers at Silverstone?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOKKM6EL2CWH01U977WQ.jpeg/a:p/im/MI202603190314_Artwork_2_3_SI202609170831.jpeg"/>
+<episode-num system="original-air-date">2026-12-15 00:11:18</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226113826 +0000" stop="20261226115914 +0000" channel="Red Bull TV.en"><title>SURF: One More – Childhood Friends to Surfing Rivals</title>
+<desc>Three childhood friends turned surfing rivals reflect on their history and battle for the first World Title.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOQ9BBXY8V9LV17ZU2GI.jpeg/a:p/im/MI202511030454_Artwork_2_3_SI202610100343.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 11:38:26</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226115914 +0000" stop="20261226125150 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Romaniacs 2026 – Highlights</title>
+<desc>Five days of extreme enduro racing, sending the world’s best riders deep into brutal terrain and obstacles.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO57SJB3UXUFBAECRKIE.jpeg/a:p/im/MI202601210834_Artwork_2_3_SI202608010280.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 01:43:01</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226125150 +0000" stop="20261226134354 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Rampage 2026 Utah – Highlights</title>
+<desc>Fearless MTB riders do jaw-dropping tricks on the most brutal desert terrain at Red Bull Rampage 2026.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO72MX6CD9KEM2L4P55C.jpeg/a:p/im/MI202610200001_Artwork_2_3_%20SI202610100514.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 12:51:50</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226134354 +0000" stop="20261226140024 +0000" channel="Red Bull TV.en"><title>ACTION: Ultimate Winter Race – Fastest Vehicle on Ice</title>
+<desc>The world’s fastest vehicles hit the ice! With their iconic drivers and cold-weather mods, which will win?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOM372JQ42U25KSRPG5I.jpeg/a:p/im/MI202607311203_Artwork_2_3_SI202611120300.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:12:08</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226140024 +0000" stop="20261226141855 +0000" channel="Red Bull TV.en"><title>CLIMBING: The Final Boss of Monkey Bars</title>
+<desc>World Champion obstacle course racer Thomas Van Tonder attempts 600 monkey along the iconic Bloukrans Bridge.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOWY7QXCPGGTUVDHY55C.jpeg/a:p/im/MI202611030474_Artwork_2_3_SI202610260519.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 14:00:24</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226141855 +0000" stop="20261226143728 +0000" channel="Red Bull TV.en"><title>SURF: Chrysalis: An Izzi Gomez Surf Film – Finding Home</title>
+<desc>Izzi Gomez returns to the place she feels most at home: the biggest waves the surf world has to offer.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOM68B4J96L9N42K4KDH.jpeg/a:p/im/MI202608070005_Artwork_2_3_SI202609150002.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 01:04:04</episode-num>
+<date>2026</date></programme>
+  <programme start="20261226143728 +0000" stop="20261226153425 +0000" channel="Red Bull TV.en"><title>SNOW: We Can't Not – A Ski Film About Making a Ski Film</title>
+<desc>Skiers converge in Alaska for a ski film about making a ski film, to answer the question: why do we do this?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOTCLCDXCN7YDIUA21FW.jpeg/a:p/im/MI202609231289_Artwork_2_3_SI202609300317.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 14:37:28</episode-num>
 <date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
