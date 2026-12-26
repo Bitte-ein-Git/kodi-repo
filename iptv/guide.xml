@@ -28,76 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20261226083022 +0000" stop="20261226085601 +0000" channel="Red Bull TV.en"><title>CLIMBING: Pro Climbing League 2026 London – Highlights</title>
-<desc>Watch highlights from the world's best climbers at the all-new professional head-to-head climbing competition.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO3QXBI3SN6XAPUD2M6Z.jpeg/a:p/im/MI202602050534_Artwork_2_3_SI202603010009.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 04:29:37</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226085601 +0000" stop="20261226094805 +0000" channel="Red Bull TV.en"><title>RED BULL CLIFF DIVING: Season Recap 2026</title>
-<desc>The athletes share their rivalries and mindsets behind a battle for the crown that goes down to the last dive.</desc>
-<icon src="https://srs.redbull.com/pms/epg/thumbnails/default.jpg"/>
-<episode-num system="original-air-date">2026-12-26 08:56:01</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226094805 +0000" stop="20261226101149 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: F1 Drivers Race Oldest to Newest Race Cars</title>
-<desc>Watch F1 drivers Max Verstappen and Arvid Lindblad go into battle in Ford race cars from the past to today.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOMHRXZVB7BWFALKCI9T.jpeg/a:p/im/MI202601070172_Artwork_2_3_SI202601140032.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 09:48:05</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226101149 +0000" stop="20261226111803 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Top 100 Craziest Drift Masters Moments</title>
-<desc>From door-to-door tandem drifting to close calls and crashes, this compilation is very best of Drift Masters.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOLQ44LQ67B6EWJZ61NR.jpeg/a:p/im/MI202608130485_Artwork_2_3_SI202607250426.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 10:11:49</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226111803 +0000" stop="20261226113826 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Max Verstappen vs 100 Amateur Kart Racers</title>
-<desc>How many laps will F1 World Champion Max Verstappen need to hunt down 100 amateur kart racers at Silverstone?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOKKM6EL2CWH01U977WQ.jpeg/a:p/im/MI202603190314_Artwork_2_3_SI202609170831.jpeg"/>
-<episode-num system="original-air-date">2026-12-15 00:11:18</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226113826 +0000" stop="20261226115914 +0000" channel="Red Bull TV.en"><title>SURF: One More – Childhood Friends to Surfing Rivals</title>
-<desc>Three childhood friends turned surfing rivals reflect on their history and battle for the first World Title.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOQ9BBXY8V9LV17ZU2GI.jpeg/a:p/im/MI202511030454_Artwork_2_3_SI202610100343.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 11:38:26</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226115914 +0000" stop="20261226125150 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Romaniacs 2026 – Highlights</title>
-<desc>Five days of extreme enduro racing, sending the world’s best riders deep into brutal terrain and obstacles.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO57SJB3UXUFBAECRKIE.jpeg/a:p/im/MI202601210834_Artwork_2_3_SI202608010280.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 01:43:01</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226125150 +0000" stop="20261226134354 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Rampage 2026 Utah – Highlights</title>
-<desc>Fearless MTB riders do jaw-dropping tricks on the most brutal desert terrain at Red Bull Rampage 2026.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO72MX6CD9KEM2L4P55C.jpeg/a:p/im/MI202610200001_Artwork_2_3_%20SI202610100514.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 12:51:50</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226134354 +0000" stop="20261226140024 +0000" channel="Red Bull TV.en"><title>ACTION: Ultimate Winter Race – Fastest Vehicle on Ice</title>
-<desc>The world’s fastest vehicles hit the ice! With their iconic drivers and cold-weather mods, which will win?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOM372JQ42U25KSRPG5I.jpeg/a:p/im/MI202607311203_Artwork_2_3_SI202611120300.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 05:12:08</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226140024 +0000" stop="20261226141855 +0000" channel="Red Bull TV.en"><title>CLIMBING: The Final Boss of Monkey Bars</title>
-<desc>World Champion obstacle course racer Thomas Van Tonder attempts 600 monkey along the iconic Bloukrans Bridge.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOWY7QXCPGGTUVDHY55C.jpeg/a:p/im/MI202611030474_Artwork_2_3_SI202610260519.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 14:00:24</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226141855 +0000" stop="20261226143728 +0000" channel="Red Bull TV.en"><title>SURF: Chrysalis: An Izzi Gomez Surf Film – Finding Home</title>
-<desc>Izzi Gomez returns to the place she feels most at home: the biggest waves the surf world has to offer.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOM68B4J96L9N42K4KDH.jpeg/a:p/im/MI202608070005_Artwork_2_3_SI202609150002.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 01:04:04</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226143728 +0000" stop="20261226153425 +0000" channel="Red Bull TV.en"><title>SNOW: We Can't Not – A Ski Film About Making a Ski Film</title>
-<desc>Skiers converge in Alaska for a ski film about making a ski film, to answer the question: why do we do this?</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOTCLCDXCN7YDIUA21FW.jpeg/a:p/im/MI202609231289_Artwork_2_3_SI202609300317.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 14:37:28</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226153425 +0000" stop="20261226154931 +0000" channel="Red Bull TV.en"><title>ACTION: Can Bikers Beat an Impossible Obstacle Course?</title>
-<desc>Danny MacAskill and Kriss Kyle take on an obstacle course that seems almost impossible to conquer.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO8JA4KURL72XS2D7MLR.jpeg/a:p/im/MI202608200298_Artwork_2_3_SI202607290235.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 05:44:11</episode-num>
-<date>2026</date></programme>
-  <programme start="20261226154931 +0000" stop="20261226161532 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Genova Cerro Abajo 2026 – Highlights</title>
-<desc>Watch high-speed urban downhill racing through Genoa's historic streets, staircases and technical alleys.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOUYNVDIBD5NSYJBZ27T.jpeg/a:p/im/MI202511270547_Artwork_2_3_SI202606290207.jpeg"/>
-<episode-num system="original-air-date">2026-12-26 15:49:31</episode-num>
-<date>2026</date></programme>
   <programme start="20261226161532 +0000" stop="20261226163108 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Coldest Court – Playing Padel on Ice</title>
 <desc>What happens when ice hockey stars swap their sticks for padel rackets without leaving the ice?</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOJL1QN4KFVZX5T60P5K.jpeg/a:p/im/MI202609070122_Artwork_2_3_SI202608200184.jpeg"/>
@@ -243,6 +173,66 @@
 <icon src="https://img.liiift.io/v1/DAM/FO57SJB3UXUFBAECRKIE.jpeg/a:p/im/MI202601210834_Artwork_2_3_SI202608010280.jpeg"/>
 <episode-num system="original-air-date">2026-12-26 01:43:01</episode-num>
 <date>2026</date></programme>
+  <programme start="20261227071247 +0000" stop="20261227073347 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Max Verstappen vs 100 Amateur Kart Racers</title>
+<desc>How many laps will F1 World Champion Max Verstappen need to hunt down 100 amateur kart racers at Silverstone?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOKKM6EL2CWH01U977WQ.jpeg/a:p/im/MI202603190314_Artwork_2_3_SI202609170831.jpeg"/>
+<episode-num system="original-air-date">2026-12-15 00:11:18</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227073347 +0000" stop="20261227083043 +0000" channel="Red Bull TV.en"><title>SNOW: We Can't Not – A Ski Film About Making a Ski Film</title>
+<desc>Skiers converge in Alaska for a ski film about making a ski film, to answer the question: why do we do this?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOTCLCDXCN7YDIUA21FW.jpeg/a:p/im/MI202609231289_Artwork_2_3_SI202609300317.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 14:37:28</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227083043 +0000" stop="20261227084913 +0000" channel="Red Bull TV.en"><title>CLIMBING: The Final Boss of Monkey Bars</title>
+<desc>World Champion obstacle course racer Thomas Van Tonder attempts 600 monkey along the iconic Bloukrans Bridge.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOWY7QXCPGGTUVDHY55C.jpeg/a:p/im/MI202611030474_Artwork_2_3_SI202610260519.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 14:00:24</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227084913 +0000" stop="20261227090544 +0000" channel="Red Bull TV.en"><title>ACTION: Ultimate Winter Race – Fastest Vehicle on Ice</title>
+<desc>The world’s fastest vehicles hit the ice! With their iconic drivers and cold-weather mods, which will win?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOM372JQ42U25KSRPG5I.jpeg/a:p/im/MI202607311203_Artwork_2_3_SI202611120300.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:12:08</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227090544 +0000" stop="20261227092418 +0000" channel="Red Bull TV.en"><title>SURF: Chrysalis: An Izzi Gomez Surf Film – Finding Home</title>
+<desc>Izzi Gomez returns to the place she feels most at home: the biggest waves the surf world has to offer.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOM68B4J96L9N42K4KDH.jpeg/a:p/im/MI202608070005_Artwork_2_3_SI202609150002.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 01:04:04</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227092418 +0000" stop="20261227101622 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Rampage 2026 Utah – Highlights</title>
+<desc>Fearless MTB riders do jaw-dropping tricks on the most brutal desert terrain at Red Bull Rampage 2026.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO72MX6CD9KEM2L4P55C.jpeg/a:p/im/MI202610200001_Artwork_2_3_%20SI202610100514.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 12:51:50</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227101622 +0000" stop="20261227103127 +0000" channel="Red Bull TV.en"><title>ACTION: Can Bikers Beat an Impossible Obstacle Course?</title>
+<desc>Danny MacAskill and Kriss Kyle take on an obstacle course that seems almost impossible to conquer.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO8JA4KURL72XS2D7MLR.jpeg/a:p/im/MI202608200298_Artwork_2_3_SI202607290235.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 05:44:11</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227103127 +0000" stop="20261227111647 +0000" channel="Red Bull TV.en"><title>SURF: NOW DAYS – Trailblazing Women Changing the Sport</title>
+<desc>There are times in history that change the face of sport, and for surfing that time is now.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO8IP7SSV78LPV586RWX.jpeg/a:p/im/MI202602271705_Artwork_2_3_SI202604290504.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 03:18:06</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227111647 +0000" stop="20261227113223 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Coldest Court – Playing Padel on Ice</title>
+<desc>What happens when ice hockey stars swap their sticks for padel rackets without leaving the ice?</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOJL1QN4KFVZX5T60P5K.jpeg/a:p/im/MI202609070122_Artwork_2_3_SI202608200184.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 16:15:32</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227113223 +0000" stop="20261227115913 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Valparaíso Cerro Abajo 2026 – Highlights</title>
+<desc>Relive the action as the world's best MTB riders took on the UNESCO World Heritage port city of Valparaíso.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO58WJ7805BUJ9WHYYC6.jpeg/a:p/im/MI202511240343_Artwork_2_3_SI202602160203.jpeg"/>
+<episode-num system="original-air-date">2026-11-16 15:23:54</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227115913 +0000" stop="20261227124142 +0000" channel="Red Bull TV.en"><title>BIKE: Red Bull Erzbergrodeo – Chaos Compilation</title>
+<desc>30 years of Hard Enduro carnage, crashes and chaos in one insane Red Bull Erzbergrodeo compilation.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOP9MR1XTZTZAXL2DFI5.jpeg/a:p/im/MI202605210723_Artwork_2_3_SI202606070565.jpeg"/>
+<episode-num system="original-air-date">2026-11-16 17:11:36</episode-num>
+<date>2026</date></programme>
+  <programme start="20261227124142 +0000" stop="20261227131319 +0000" channel="Red Bull TV.en"><title>ACTION: Climbing an Iceberg for an Extreme Cliff Dive</title>
+<desc>Molly Carlson takes a frozen plunge with a world-first cliff dive from an iceberg off Newfoundland’s coast.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOF6EUSJPFXFZZFVRQS6.jpeg/a:p/im/MI202610190448_Artwork_2_3_SI202610200104.jpeg"/>
+<episode-num system="original-air-date">2026-12-26 16:31:08</episode-num>
+<date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
   </channel>
@@ -262,51 +252,6 @@
     <display-name>RTL Zwee</display-name>
     <icon src="https://iptv-epg.org/images/oHSmItP6WtPBct623O8G2WwY1UUKinaauYHEqQcVkJSEsQDupbBGhIXVqycpGDDKb6tbS71i4meL--qsxVwayBEazAz7nFhF2bF3ODnkZwi2DIDY"/>
   </channel>
-  <programme start="20261225010000 +0000" stop="20261225060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225060000 +0000" stop="20261225070000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225070000 +0000" stop="20261225080000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Journal</title>
-    <desc lang="en">Rediffusioune vu Journal.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225183000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225183000 +0000" stop="20261225185000 +0000" channel="RTL.Zwee.lu"><title lang="en">Musekbox</title>
-    <desc lang="en">Musekbox.</desc>
-    <date>2026</date>
-    <category lang="en">Unterhaltung</category>
-  </programme>
-  <programme start="20261225185000 +0000" stop="20261225190000 +0000" channel="RTL.Zwee.lu"><title lang="en">Invité vun der Redaktioun</title>
-    <desc lang="en">Invité vun der Redaktioun.</desc>
-    <date>2026</date>
-    <category lang="en">Gespräch</category>
-  </programme>
-  <programme start="20261225190000 +0000" stop="20261225192000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Journal</title>
-    <desc lang="en">De Journal.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225192000 +0000" stop="20261225193000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Magazin – Lëtzebuerger am Ausland</title>
-    <desc lang="en">De Magazin – Lëtzebuerger am Ausland.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20261225193000 +0000" stop="20261226010000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vu Journal a Magazin</title>
-    <desc lang="en">Rediffusioun vu Journal a Magazin.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
   <programme start="20261226010000 +0000" stop="20261226060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
     <desc lang="en">RTL Radio Web TV.</desc>
     <date>2026</date>
@@ -580,6 +525,56 @@
   <programme start="20261231193000 +0000" stop="20270101010000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Magazin a Journal</title>
     <desc lang="en">Rediffusioune vu Magazin a Journal.</desc>
     <date>2026</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101010000 +0000" stop="20270101060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
+    <desc lang="en">RTL Radio Web TV.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101060000 +0000" stop="20270101070000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
+    <desc lang="en">RTL Radio Web TV.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101070000 +0000" stop="20270101080000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Journal</title>
+    <desc lang="en">Rediffusioune vu Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101080000 +0000" stop="20270101183000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
+    <desc lang="en">RTL Radio Web TV.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101183000 +0000" stop="20270101185000 +0000" channel="RTL.Zwee.lu"><title lang="en">Musekbox</title>
+    <desc lang="en">Musekbox.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
+  </programme>
+  <programme start="20270101185000 +0000" stop="20270101190000 +0000" channel="RTL.Zwee.lu"><title lang="en">Invité vun der Redaktioun</title>
+    <desc lang="en">Invité vun der Redaktioun.</desc>
+    <date>2027</date>
+    <category lang="en">Gespräch</category>
+  </programme>
+  <programme start="20270101190000 +0000" stop="20270101192000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Journal</title>
+    <desc lang="en">De Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101192000 +0000" stop="20270101193000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Magazin – Lëtzebuerger am Ausland</title>
+    <desc lang="en">De Magazin – Lëtzebuerger am Ausland.</desc>
+    <date>2026</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270101193000 +0000" stop="20270101203000 +0000" channel="RTL.Zwee.lu"><title lang="en">Interview mam Premierminister</title>
+    <desc lang="en">Interview mam Premierminister.</desc>
+    <date>2027</date>
+    <category lang="en">Gespräch</category>
+  </programme>
+  <programme start="20270101203000 +0000" stop="20270101203000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Magazin a Journal</title>
+    <desc lang="en">Rediffusioune vu Magazin a Journal.</desc>
+    <date>2027</date>
     <category lang="en">Info</category>
   </programme>
 </tv>
