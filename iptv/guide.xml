@@ -28,86 +28,6 @@
     <display-name>Red Bull TV (English) FHD</display-name>
     <icon src="https://i.imgur.com/3IO3vYp.png"/>
   </channel>
-  <programme start="20270101225425 +0000" stop="20270101232304 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Jorge Prado: Under the Lights – Supercross</title>
-<desc>Jorge Prado reigns MXGP, but he’s still chasing a dream by stepping into the spotlight of American Supercross.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO3ETNC8RNV0ZBTJI5T7.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/Jorge%20Prado%20Under%20the%20Lights_vertical.jpg"/>
-<episode-num system="original-air-date">2026-12-28 12:38:47</episode-num>
-<date>2026</date></programme>
-  <programme start="20270101232304 +0000" stop="20270102000215 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: In the Dust – Dakar Rally</title>
-<desc>Meet exceptional people who've made life-altering decisions to race Dakar, making sacrifices for a dream.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOYD334V20PJAYQM2BED.jpeg/a:p/im/MI202312070984_Artwork_2_3_InTheDust.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 13:07:26</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102000215 +0000" stop="20270102003502 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: In the Dust – Dakar Rally</title>
-<desc>Nasser Al-Attiyah and Carlos Sainz join us to share a unique insight into their friendship and rivalry.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO2FHFA5S39BLMKXNWB6.jpeg/a:p/im/MI202312070957_Artwork_2_3_SI202401110548.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 13:46:36</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102003502 +0000" stop="20270102005938 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Behind the Bullet – With Jeffrey Herlings</title>
-<desc>The KTM Factory Racing team leave nothing to chance when it comes to race prep and planning.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOPP8WXVY5VT5A9QKCI1.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_behind-the-bullet-cover-art-mxgp-jeffrey-herlings.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 14:19:24</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102005938 +0000" stop="20270102011146 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Oracle Red Bull Racing – Drones vs F1 Cars</title>
-<desc>Watch the fastest FPV drone chase Liam Lawson, David Coulthard and Max Verstappen at over 300kph in F1 cars.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOUPZ09LM2ECBG6Z73CC.jpeg/a:p/im/MI202402190215_Artwork_2_3_RedBullRacing.jpeg"/>
-<episode-num system="original-air-date">2026-11-17 05:33:28</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102011146 +0000" stop="20270102011926 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Red Bull Racing Road Trips – Off the Grid</title>
-<desc>What happens in Vegas doesn’t always stay in Vegas. Relive an epic night with Formula One driver Sergio Pérez.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOBIX8IWMSIU7QDK5XI4.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_red-bull-racing-road-trips-cover-art.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 14:56:08</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102011926 +0000" stop="20270102012750 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Red Bull Racing Road Trips – Off the Grid</title>
-<desc>Watch F1 drivers drivers put their speed to the test racing hovercrafts near Area 51 outside Las Vegas, USA.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO34FZSUSGFRWAXJHUS8.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202311071427_Poster_2000x7237_TheUnseriousRaceSeries.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 15:03:48</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102012750 +0000" stop="20270102015739 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Giving it Gears with Jason Goliath – Comedy</title>
-<desc>Race through the wild Roof of Africa event, where fast action meets fun as Jason tries bold moves to keep up.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FONL3LQEJIL3MFJ4IUBU.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202303240199_Artwork_2_3_GiG.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 15:12:12</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102015739 +0000" stop="20270102022339 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Mondo Classic 2025 – Highlights</title>
-<desc>A world-class pole vaulting competition, watch Armand 'Mondo' Duplantis faces top competitors in his hometown!</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO3TTDD4XRL5NEBU8U17.jpg/a:p/im/SI202503130641_Portrait.jpg"/>
-<episode-num system="original-air-date">2026-11-24 01:02:29</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102022339 +0000" stop="20270102030506 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Fate Doesn't Ask – Wings for Life Doc</title>
-<desc>A portrait of Wings for Life, a not-for-profit spinal cord research foundation and of lives changed.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FON4E1W4FNC32YZCSN3R.png/a:p/im:i:f_jpg/Artwork%3AVertical.jpg"/>
-<episode-num system="original-air-date">2026-12-28 16:08:01</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102030506 +0000" stop="20270102035655 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Wings for Life World Run – the Biggest Race</title>
-<desc>Join 250,000 runners in the Wings for Life World Run, all racing to find a cure for spinal cord injury!</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOF4ZMZPAHR6E57SRGPB.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202502061150_Artwork_2_3_WingsforLifeWorldRunInsidetheBiggestRace.jpeg"/>
-<episode-num system="original-air-date">2026-12-28 16:49:28</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102035655 +0000" stop="20270102051311 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Backbone – Four Stories of Resilience &amp; Hope</title>
-<desc>Exploring four stories of resilience, identity, hope and the extraordinary strength people find after loss.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOAZNHJY6V2K52CXFTD2.jpeg/a:p/im/MI202610020717_Artwork_2_3_SI202611030271.jpeg"/>
-<episode-num system="original-air-date">2026-11-30 01:16:38</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102051311 +0000" stop="20270102055141 +0000" channel="Red Bull TV.en"><title>BIKE: Unrideable – Hard Enduro Behind the Scenes</title>
-<desc>At Red Bull Erzbergrodeo, 2023's winner Manuel Lettenbichler faces rising star, Mitch Brightmore.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FO67Q0NABWZZXFM0UTGE.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202403120233_Poster_2000x7237_Unrideable.jpeg"/>
-<episode-num system="original-air-date">2026-11-16 06:00:00</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102055141 +0000" stop="20270102060000 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Soapbox Race – Crazy Obstacle Courses</title>
-<desc>Meet fearless teams who race fast and push their soapbox cars beyond the limits… and sometimes rules.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FORLF1KC4Z586GJVAMT5.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_fo-1m8qb1qa51w11-featuremedia.jpeg"/>
-<episode-num system="original-air-date">2026-11-15 05:51:28</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102060000 +0000" stop="20270102062527 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Skateboarding</title>
-<desc>Take a look at the history of skateboarding, from the pioneers of sidewalk surfing to today's skateboarders.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOU3NPGZ4PGV34L6MI9R.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ABC%20of...%20Skateboarding_Portrait_Art%20Work.jpg"/>
-<episode-num system="original-air-date">2026-11-23 09:05:01</episode-num>
-<date>2026</date></programme>
-  <programme start="20270102062527 +0000" stop="20270102064030 +0000" channel="Red Bull TV.en"><title>SKATE: Skate Tales – Madars Apse's Global Journey</title>
-<desc>Andy Anderson skates with his own bold style, while Madars Apse meets the rider who can't be boxed in.</desc>
-<icon src="https://img.liiift.io/v1/DAM/FOD9AHHNNTFE7N3P25II.jpeg/a:p/im/MI202310051133_Artwork_2_3_SI202405290581.jpeg"/>
-<episode-num system="original-air-date">2026-11-22 05:43:43</episode-num>
-<date>2026</date></programme>
   <programme start="20270102064030 +0000" stop="20270102065617 +0000" channel="Red Bull TV.en"><title>SKATE: Skate Tales – Madars Apse's Global Journey</title>
 <desc>Follow Milton Martinez from Argentina to the US and see how he returns to his roots to make his mark.</desc>
 <icon src="https://img.liiift.io/v1/DAM/FOXPBDNE6EY6Y33WT8T2.jpeg/a:p/im/MI202310051140_Artwork_2_3_SI202408120334.jpeg"/>
@@ -258,6 +178,91 @@
 <icon src="https://img.liiift.io/v1/DAM/FO2FHFA5S39BLMKXNWB6.jpeg/a:p/im/MI202312070957_Artwork_2_3_SI202401110548.jpeg"/>
 <episode-num system="original-air-date">2026-12-28 13:46:36</episode-num>
 <date>2026</date></programme>
+  <programme start="20270102205643 +0000" stop="20270102212119 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Behind the Bullet – With Jeffrey Herlings</title>
+<desc>The KTM Factory Racing team leave nothing to chance when it comes to race prep and planning.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOPP8WXVY5VT5A9QKCI1.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_behind-the-bullet-cover-art-mxgp-jeffrey-herlings.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 14:19:24</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102212119 +0000" stop="20270102213327 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Oracle Red Bull Racing – Drones vs F1 Cars</title>
+<desc>Watch the fastest FPV drone chase Liam Lawson, David Coulthard and Max Verstappen at over 300kph in F1 cars.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOUPZ09LM2ECBG6Z73CC.jpeg/a:p/im/MI202402190215_Artwork_2_3_RedBullRacing.jpeg"/>
+<episode-num system="original-air-date">2026-11-17 05:33:28</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102213327 +0000" stop="20270102214107 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Red Bull Racing Road Trips – Off the Grid</title>
+<desc>What happens in Vegas doesn’t always stay in Vegas. Relive an epic night with Formula One driver Sergio Pérez.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOBIX8IWMSIU7QDK5XI4.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_red-bull-racing-road-trips-cover-art.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 14:56:08</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102214107 +0000" stop="20270102214931 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Red Bull Racing Road Trips – Off the Grid</title>
+<desc>Watch F1 drivers drivers put their speed to the test racing hovercrafts near Area 51 outside Las Vegas, USA.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO34FZSUSGFRWAXJHUS8.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202311071427_Poster_2000x7237_TheUnseriousRaceSeries.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 15:03:48</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102214931 +0000" stop="20270102221920 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Giving it Gears with Jason Goliath – Comedy</title>
+<desc>Race through the wild Roof of Africa event, where fast action meets fun as Jason tries bold moves to keep up.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FONL3LQEJIL3MFJ4IUBU.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202303240199_Artwork_2_3_GiG.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 15:12:12</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102221920 +0000" stop="20270102224520 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Mondo Classic 2025 – Highlights</title>
+<desc>A world-class pole vaulting competition, watch Armand 'Mondo' Duplantis faces top competitors in his hometown!</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO3TTDD4XRL5NEBU8U17.jpg/a:p/im/SI202503130641_Portrait.jpg"/>
+<episode-num system="original-air-date">2026-11-24 01:02:29</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102224520 +0000" stop="20270102232647 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Fate Doesn't Ask – Wings for Life Doc</title>
+<desc>A portrait of Wings for Life, a not-for-profit spinal cord research foundation and of lives changed.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FON4E1W4FNC32YZCSN3R.png/a:p/im:i:f_jpg/Artwork%3AVertical.jpg"/>
+<episode-num system="original-air-date">2026-12-28 16:08:01</episode-num>
+<date>2026</date></programme>
+  <programme start="20270102232647 +0000" stop="20270103001836 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Wings for Life World Run – the Biggest Race</title>
+<desc>Join 250,000 runners in the Wings for Life World Run, all racing to find a cure for spinal cord injury!</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOF4ZMZPAHR6E57SRGPB.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/MI202502061150_Artwork_2_3_WingsforLifeWorldRunInsidetheBiggestRace.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 16:49:28</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103001836 +0000" stop="20270103013452 +0000" channel="Red Bull TV.en"><title>ATHLETICS: Backbone – Four Stories of Resilience &amp; Hope</title>
+<desc>Exploring four stories of resilience, identity, hope and the extraordinary strength people find after loss.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOAZNHJY6V2K52CXFTD2.jpeg/a:p/im/MI202610020717_Artwork_2_3_SI202611030271.jpeg"/>
+<episode-num system="original-air-date">2026-11-30 01:16:38</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103013452 +0000" stop="20270103024303 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Signature Series – Greatest Moments</title>
+<desc>Over 50,000 fans gather at the Crandon World Championship Off-Road Races, to cheer on their favourite drivers.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOW085B9TDUGI6LX4X5B.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI202009060050_portrait.jpg"/>
+<episode-num system="original-air-date">2026-12-28 18:57:33</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103024303 +0000" stop="20270103035038 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Signature Series – Greatest Moments</title>
+<desc>Top off-road motorcycle riders face a brutal test of man and machine at the Tennessee Knockout Extreme Enduro.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOCRVEIXWNAMLNN7B00K.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/SI202008180338_portrait.jpg"/>
+<episode-num system="original-air-date">2026-12-28 20:05:44</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103035038 +0000" stop="20270103045741 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Signature Series – Greatest Moments</title>
+<desc>The Burton US Open brings top snowboarders together to battle for glory in halfpipe and slopestyle events.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FO4B9WTQSV961VDG15X5.jpeg/a:p/im/MI202002200739_Artwork_2_3_SI202003010014.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 21:13:19</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103045741 +0000" stop="20270103052309 +0000" channel="Red Bull TV.en"><title>ACTION: ABC of… Skateboarding</title>
+<desc>Take a look at the history of skateboarding, from the pioneers of sidewalk surfing to today's skateboarders.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOU3NPGZ4PGV34L6MI9R.png/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/ABC%20of...%20Skateboarding_Portrait_Art%20Work.jpg"/>
+<episode-num system="original-air-date">2026-11-23 09:05:01</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103052309 +0000" stop="20270103053811 +0000" channel="Red Bull TV.en"><title>SKATE: Skate Tales – Madars Apse's Global Journey</title>
+<desc>Andy Anderson skates with his own bold style, while Madars Apse meets the rider who can't be boxed in.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOD9AHHNNTFE7N3P25II.jpeg/a:p/im/MI202310051133_Artwork_2_3_SI202405290581.jpeg"/>
+<episode-num system="original-air-date">2026-11-22 05:43:43</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103053811 +0000" stop="20270103055140 +0000" channel="Red Bull TV.en"><title>ACTION: Red Bull Soapbox Race – Crazy Obstacle Courses</title>
+<desc>Red Bull Soapbox 2017 fan-favourite teams are some of wildest and wackiest homemade gravity-powered vehicles.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOFFM3UB19VH3SD0LDHB.jpeg/a:p/im/MI202104210114_Artwork_2_3_SI201709100305.jpeg"/>
+<episode-num system="original-air-date">2026-11-10 05:00:30</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103055140 +0000" stop="20270103060000 +0000" channel="Red Bull TV.en"><title>MOTORSPORT: Red Bull Racing Road Trips – Off the Grid</title>
+<desc>What happens in Vegas doesn’t always stay in Vegas. Relive an epic night with Formula One driver Sergio Pérez.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOBIX8IWMSIU7QDK5XI4.jpeg/a:p/im:i:c_limit,w_1920,h_1080,f_jpg/EA_red-bull-racing-road-trips-cover-art.jpeg"/>
+<episode-num system="original-air-date">2026-12-28 14:56:08</episode-num>
+<date>2026</date></programme>
+  <programme start="20270103060000 +0000" stop="20270103064847 +0000" channel="Red Bull TV.en"><title>BIKE: Munich Mash Women's Skateboarding Final 2025</title>
+<desc>New lines and technical features await the skateboarders on an upgraded course for 2025 at Olympiapark.</desc>
+<icon src="https://img.liiift.io/v1/DAM/FOQWWZ2QQQSBQI8PCZIQ.jpeg/a:p/im/MI202506170209_Artwork_2_3_MunichMash.jpeg"/>
+<episode-num system="original-air-date">2026-12-29 00:24:54</episode-num>
+<date>2026</date></programme>
   <channel id="More Than Sports TV.de">
     <display-name>More Than Sports TV FHD</display-name>
   </channel>
@@ -277,56 +282,6 @@
     <display-name>RTL Zwee</display-name>
     <icon src="https://iptv-epg.org/images/oHSmItP6WtPBct62E2f3rpM36K8_uUgLYXQeQUPGdls4A8ZQ-3RxhS3ymCefuJwGm8S-ODL7CBOI-wbxfsJQQAkPgdJjiJbitRXX9mgfaKfkTeTf"/>
   </channel>
-  <programme start="20270101010000 +0000" stop="20270101060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101060000 +0000" stop="20270101070000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101070000 +0000" stop="20270101080000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Journal</title>
-    <desc lang="en">Rediffusioune vu Journal.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101080000 +0000" stop="20270101183000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
-    <desc lang="en">RTL Radio Web TV.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101183000 +0000" stop="20270101185000 +0000" channel="RTL.Zwee.lu"><title lang="en">Musekbox</title>
-    <desc lang="en">Musekbox.</desc>
-    <date>2027</date>
-    <category lang="en">Unterhaltung</category>
-  </programme>
-  <programme start="20270101185000 +0000" stop="20270101190000 +0000" channel="RTL.Zwee.lu"><title lang="en">Invité vun der Redaktioun</title>
-    <desc lang="en">Invité vun der Redaktioun.</desc>
-    <date>2027</date>
-    <category lang="en">Gespräch</category>
-  </programme>
-  <programme start="20270101190000 +0000" stop="20270101192000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Journal</title>
-    <desc lang="en">De Journal.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101192000 +0000" stop="20270101193000 +0000" channel="RTL.Zwee.lu"><title lang="en">De Magazin – Lëtzebuerger am Ausland</title>
-    <desc lang="en">De Magazin – Lëtzebuerger am Ausland.</desc>
-    <date>2026</date>
-    <category lang="en">Info</category>
-  </programme>
-  <programme start="20270101193000 +0000" stop="20270101203000 +0000" channel="RTL.Zwee.lu"><title lang="en">Interview mam Premierminister</title>
-    <desc lang="en">Interview mam Premierminister.</desc>
-    <date>2027</date>
-    <category lang="en">Gespräch</category>
-  </programme>
-  <programme start="20270101203000 +0000" stop="20270101203000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioune vu Magazin a Journal</title>
-    <desc lang="en">Rediffusioune vu Magazin a Journal.</desc>
-    <date>2027</date>
-    <category lang="en">Info</category>
-  </programme>
   <programme start="20270102010000 +0000" stop="20270102060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
     <desc lang="en">RTL Radio Web TV.</desc>
     <date>2027</date>
@@ -606,5 +561,90 @@
     <desc lang="en">Rediffusioune vum Journal.</desc>
     <date>2027</date>
     <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108001500 +0000" stop="20270108004500 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vum Journal</title>
+    <desc lang="en">Rediffusioun vum Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108004500 +0000" stop="20270108010000 +0000" channel="RTL.Zwee.lu"><title lang="en">Take Off – Science Challenge Show</title>
+    <desc lang="en">Take Off – Science Challenge Show.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
+  </programme>
+  <programme start="20270108010000 +0000" stop="20270108060000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
+    <desc lang="en">RTL Radio Web TV.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108060000 +0000" stop="20270108070000 +0000" channel="RTL.Zwee.lu"><title lang="en">RTL Radio Web TV</title>
+    <desc lang="en">RTL Radio Web TV.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108070000 +0000" stop="20270108181500 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vu Journal a Magazin</title>
+    <desc lang="en">Rediffusioun vu Journal a Magazin.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108181500 +0000" stop="20270108184500 +0000" channel="RTL.Zwee.lu"><title lang="en">Planet Music</title>
+    <desc lang="en">Musek non stop, déi beschte Videoen, Klassiker an Charts.</desc>
+    <date>2027</date>
+    <category lang="en">Musik</category>
+  </programme>
+  <programme start="20270108184500 +0000" stop="20270108185500 +0000" channel="RTL.Zwee.lu"><title lang="en">Invité vun der Redaktioun</title>
+    <desc lang="en">Invité vun der Redaktioun.</desc>
+    <date>2027</date>
+    <category lang="en">Gespräch</category>
+  </programme>
+  <programme start="20270108185500 +0000" stop="20270108190000 +0000" channel="RTL.Zwee.lu"><title lang="en">Meteoflash</title>
+    <desc lang="en">Meteoflash.</desc>
+    <date>2027</date>
+    <category lang="en">Nachrichten</category>
+  </programme>
+  <programme start="20270108190000 +0000" stop="20270108192500 +0000" channel="RTL.Zwee.lu"><title lang="en">De Journal</title>
+    <desc lang="en">De Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108192500 +0000" stop="20270108193000 +0000" channel="RTL.Zwee.lu"><title lang="en">Meteo</title>
+    <desc lang="en">Meteo.</desc>
+    <date>2026</date>
+    <category lang="en">Nachrichten</category>
+  </programme>
+  <programme start="20270108193000 +0000" stop="20270108201500 +0000" channel="RTL.Zwee.lu"><title lang="en">Take Off – Science Challenge Show</title>
+    <desc lang="en">Take Off – Science Challenge Show.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
+  </programme>
+  <programme start="20270108201500 +0000" stop="20270108204500 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vum Journal</title>
+    <desc lang="en">Rediffusioun vum Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108204500 +0000" stop="20270108213000 +0000" channel="RTL.Zwee.lu"><title lang="en">Take Off – Science Challenge Show</title>
+    <desc lang="en">Take Off – Science Challenge Show.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
+  </programme>
+  <programme start="20270108213000 +0000" stop="20270108220000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vum Journal</title>
+    <desc lang="en">Rediffusioun vum Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108220000 +0000" stop="20270108224500 +0000" channel="RTL.Zwee.lu"><title lang="en">Take Off – Science Challenge Show</title>
+    <desc lang="en">Take Off – Science Challenge Show.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
+  </programme>
+  <programme start="20270108224500 +0000" stop="20270108233000 +0000" channel="RTL.Zwee.lu"><title lang="en">Rediffusioun vum Journal</title>
+    <desc lang="en">Rediffusioun vum Journal.</desc>
+    <date>2027</date>
+    <category lang="en">Info</category>
+  </programme>
+  <programme start="20270108233000 +0000" stop="20270109013000 +0000" channel="RTL.Zwee.lu"><title lang="en">Take Off – Science Challenge Show</title>
+    <desc lang="en">Take Off – Science Challenge Show.</desc>
+    <date>2027</date>
+    <category lang="en">Unterhaltung</category>
   </programme>
 </tv>
